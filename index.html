@@ -1062,7 +1062,11 @@ img {
 
     cursor: grab;
 
-    touch-action: pan-y;
+    /* Allows both horizontal and vertical 3D dragging */
+    touch-action: none;
+
+    user-select: none;
+    -webkit-user-select: none;
 
     z-index: 3;
 }
@@ -2525,7 +2529,7 @@ img {
             </div>
 
             <div class="photo-hint">
-                Drag the photo to rotate it 360°
+                Drag left or right to explore 360° • Slight vertical tilt
             </div>
 
         </div>
@@ -3223,8 +3227,10 @@ if ("IntersectionObserver" in window) {
 }
 
 /* =========================================================
-   360 DEGREE 3D PHOTO ROTATION
-   Mouse / Touch / Pointer Drag
+   3D PHOTO ROTATION
+   FULL HORIZONTAL ROTATION
+   LIMITED VERTICAL TILT
+   SMOOTH AND STABLE DRAG
 ========================================================= */
 
 const photo3D = document.getElementById("photo3D");
@@ -3250,15 +3256,57 @@ let velocityY = 0;
 
 let animationFrame = null;
 
-const dragSensitivity = 0.65;
+/* Rotation settings */
+
+const dragSensitivity = 0.38;
+
+/* Vertical rotation is limited to 15 degrees */
+
+const maxVerticalTilt = 15;
+
+/* Smooth inertia settings */
+
+const inertiaDamping = 0.90;
+
+const maxInertiaSpeed = 3.5;
+
+const minInertiaSpeed = 0.05;
+
+/* Keep vertical tilt within safe limits */
+
+function clampVerticalRotation(value) {
+
+    return Math.max(
+        -maxVerticalTilt,
+        Math.min(maxVerticalTilt, value)
+    );
+
+}
+
+/* Limit sudden movement */
+
+function clampVelocity(value) {
+
+    return Math.max(
+        -maxInertiaSpeed,
+        Math.min(maxInertiaSpeed, value)
+    );
+
+}
+
+/* Apply 3D rotation */
 
 function applyPhotoRotation() {
+
+    rotationX = clampVerticalRotation(rotationX);
 
     photoCard.style.transform =
         "rotateX(" + rotationX + "deg) " +
         "rotateY(" + rotationY + "deg)";
 
 }
+
+/* Stop previous animation */
 
 function stopInertia() {
 
@@ -3272,24 +3320,56 @@ function stopInertia() {
 
 }
 
+/* Smooth inertia after dragging */
+
 function inertiaRotation() {
 
     if (dragging) {
+
         animationFrame = null;
+
         return;
+
     }
 
-    rotationY += velocityX;
-    rotationX -= velocityY;
+    const previousRotationX = rotationX;
 
-    velocityX *= 0.94;
-    velocityY *= 0.94;
+    rotationY += velocityX;
+
+    rotationX = clampVerticalRotation(
+        rotationX - velocityY
+    );
+
+    /*
+       Stop vertical inertia when the tilt limit
+       has been reached.
+    */
+
+    if (
+        rotationX === maxVerticalTilt ||
+        rotationX === -maxVerticalTilt
+    ) {
+
+        if (
+            (rotationX === maxVerticalTilt && velocityY < 0) ||
+            (rotationX === -maxVerticalTilt && velocityY > 0)
+        ) {
+
+            velocityY = 0;
+
+        }
+
+    }
+
+    velocityX *= inertiaDamping;
+
+    velocityY *= inertiaDamping;
 
     applyPhotoRotation();
 
     if (
-        Math.abs(velocityX) > 0.05 ||
-        Math.abs(velocityY) > 0.05
+        Math.abs(velocityX) > minInertiaSpeed ||
+        Math.abs(velocityY) > minInertiaSpeed
     ) {
 
         animationFrame = requestAnimationFrame(inertiaRotation);
@@ -3297,6 +3377,7 @@ function inertiaRotation() {
     } else {
 
         velocityX = 0;
+
         velocityY = 0;
 
         animationFrame = null;
@@ -3305,22 +3386,32 @@ function inertiaRotation() {
 
 }
 
+/* Start dragging */
+
 function startDrag(event) {
+
+    if (event.pointerType === "mouse" && event.button !== 0) {
+        return;
+    }
 
     dragging = true;
 
     stopInertia();
 
     startX = event.clientX;
+
     startY = event.clientY;
 
     lastPointerX = event.clientX;
+
     lastPointerY = event.clientY;
 
     startRotationX = rotationX;
+
     startRotationY = rotationY;
 
     velocityX = 0;
+
     velocityY = 0;
 
     photo3D.classList.add("dragging");
@@ -3341,6 +3432,8 @@ function startDrag(event) {
 
 }
 
+/* Move the photo */
+
 function moveDrag(event) {
 
     if (!dragging) {
@@ -3348,26 +3441,68 @@ function moveDrag(event) {
     }
 
     const deltaX = event.clientX - startX;
+
     const deltaY = event.clientY - startY;
+
+    /*
+       Horizontal rotation remains unlimited.
+       This allows complete 360-degree rotation.
+    */
 
     rotationY =
         startRotationY + deltaX * dragSensitivity;
 
-    rotationX =
-        startRotationX - deltaY * dragSensitivity;
+    /*
+       Vertical rotation is restricted.
+       The photo cannot turn upside down.
+    */
 
-    velocityX =
-        (event.clientX - lastPointerX) * dragSensitivity;
+    rotationX = clampVerticalRotation(
+        startRotationX - deltaY * dragSensitivity
+    );
 
-    velocityY =
-        (event.clientY - lastPointerY) * dragSensitivity;
+    /*
+       Calculate smooth inertia velocity.
+    */
+
+    velocityX = clampVelocity(
+        (event.clientX - lastPointerX) * dragSensitivity
+    );
+
+    velocityY = clampVelocity(
+        (event.clientY - lastPointerY) * dragSensitivity
+    );
+
+    /*
+       Prevent inertia from pushing beyond
+       the vertical tilt limit.
+    */
+
+    if (
+        rotationX >= maxVerticalTilt && velocityY < 0
+    ) {
+
+        velocityY = 0;
+
+    }
+
+    if (
+        rotationX <= -maxVerticalTilt && velocityY > 0
+    ) {
+
+        velocityY = 0;
+
+    }
 
     lastPointerX = event.clientX;
+
     lastPointerY = event.clientY;
 
     applyPhotoRotation();
 
 }
+
+/* Finish dragging */
 
 function endDrag() {
 
@@ -3385,15 +3520,9 @@ function endDrag() {
 
 }
 
-photo3D.addEventListener("pointerdown", function (event) {
+/* Pointer events */
 
-    if (event.pointerType === "mouse" && event.button !== 0) {
-        return;
-    }
-
-    startDrag(event);
-
-});
+photo3D.addEventListener("pointerdown", startDrag);
 
 photo3D.addEventListener("pointermove", moveDrag);
 
@@ -3411,10 +3540,14 @@ photo3D.addEventListener("dblclick", function () {
 
     stopInertia();
 
+    dragging = false;
+
     rotationX = 0;
+
     rotationY = 0;
 
     velocityX = 0;
+
     velocityY = 0;
 
     photoCard.style.transition =
