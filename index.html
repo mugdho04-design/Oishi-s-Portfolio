@@ -4,1621 +4,3543 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101722">
-<meta name="description" content="Oishi Ghosh | Pharmacy Student at Andhra University. A personal portfolio of science, creativity and life's little moments.">
+<meta name="theme-color" content="#080d18">
+
 <title>Oishi Ghosh | Personal Portfolio</title>
+
+<meta name="description" content="Oishi Ghosh, Pharmacy student at Andhra University. Personal portfolio, education, interests and creative work.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 
 <style>
-:root{
-    --bg:#101722;
-    --bg2:#182230;
-    --card:#1c2938;
-    --text:#edf2f7;
-    --muted:#9eacbb;
-    --gold:#a9c9e8;
-    --gold2:#7198bd;
-    --cream:#d8e4ef;
-    --rose:#9eafc5;
-    --accent:#91b9e2;
-    --border:rgba(170,205,235,.15);
-    --shadow:0 30px 100px rgba(0,0,0,.4);
+
+/* =========================================================
+   OISHI GHOSH PORTFOLIO
+   PREMIUM BLUE / ASH / SILVER
+   STABLE DYNAMIC BACKGROUND
+========================================================= */
+
+:root {
+    --bg: #070b14;
+    --bg2: #0b1321;
+
+    --surface: rgba(15, 25, 42, 0.82);
+    --surface-solid: #101b2e;
+    --surface-soft: rgba(255,255,255,0.035);
+
+    --text: #edf5ff;
+    --text-secondary: #a9bbd1;
+    --text-muted: #7588a1;
+
+    --blue: #56b9ff;
+    --blue-light: #9ad7ff;
+    --blue-dark: #176fc4;
+
+    --silver: #c8d9ed;
+    --ash: #8195ad;
+
+    --border: rgba(160,195,230,0.14);
+    --border-blue: rgba(85,185,255,0.35);
+
+    --glow: rgba(40,145,255,0.18);
+    --glow-silver: rgba(190,215,245,0.10);
+
+    --shadow: 0 25px 75px rgba(0,0,0,0.38);
+
+    --radius-xl: 28px;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+
+    --transition: 260ms ease;
 }
 
-body.light{
-    --bg:#edf1f5;
-    --bg2:#e0e7ee;
-    --card:#f8fafc;
-    --text:#202d3b;
-    --muted:#687888;
-    --gold:#507da8;
-    --gold2:#355d82;
-    --cream:#c3d5e6;
-    --rose:#7c91aa;
-    --accent:#648db5;
-    --border:rgba(70,105,140,.17);
-    --shadow:0 25px 80px rgba(40,65,90,.12);
+[data-theme="light"] {
+    --bg: #edf3fa;
+    --bg2: #e4edf7;
+
+    --surface: rgba(255,255,255,0.84);
+    --surface-solid: #ffffff;
+    --surface-soft: rgba(25,70,120,0.035);
+
+    --text: #102039;
+    --text-secondary: #465c77;
+    --text-muted: #71839b;
+
+    --blue: #197ed1;
+    --blue-light: #4aa8ee;
+    --blue-dark: #155da5;
+
+    --silver: #526c88;
+    --ash: #778ba4;
+
+    --border: rgba(35,75,120,0.13);
+    --border-blue: rgba(30,130,220,0.30);
+
+    --glow: rgba(35,145,255,0.12);
+    --glow-silver: rgba(120,150,185,0.12);
+
+    --shadow: 0 25px 75px rgba(40,70,110,0.12);
 }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    scroll-behavior:smooth;
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'DM Sans',sans-serif;
-    overflow-x:hidden;
-    transition:background .4s,color .4s;
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
-a{color:inherit;text-decoration:none;}
-button{font-family:inherit;cursor:pointer;}
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
 
-::selection{
-    background:var(--gold);
-    color:#101722;
+    font-family: "DM Sans", sans-serif;
+
+    background: var(--bg);
+    color: var(--text);
+
+    transition:
+        background-color 300ms ease,
+        color 300ms ease;
 }
 
-/* Background */
+button,
+a {
+    font: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
 
-.background{
-    position:fixed;
-    inset:0;
-    z-index:-5;
-    overflow:hidden;
-    pointer-events:none;
+button {
+    border: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+::selection {
+    background: rgba(85,185,255,0.35);
+    color: white;
+}
+
+/* =========================================================
+   PREMIUM DYNAMIC BACKGROUND
+========================================================= */
+
+.background-system {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+
+    overflow: hidden;
+    pointer-events: none;
+    isolation: isolate;
+
     background:
-        radial-gradient(ellipse at 15% 15%,rgba(75,130,190,.15),transparent 42%),
-        radial-gradient(ellipse at 85% 55%,rgba(120,145,175,.10),transparent 38%),
-        radial-gradient(ellipse at 50% 100%,rgba(45,90,145,.12),transparent 45%),
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(25,75,130,0.16),
+            transparent 55%
+        ),
         var(--bg);
 }
 
-.background-grid{
-    position:absolute;
-    inset:0;
-    opacity:.13;
-    background-image:
-        linear-gradient(rgba(160,195,225,.045) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(160,195,225,.045) 1px,transparent 1px);
-    background-size:80px 80px;
-    mask-image:linear-gradient(to bottom,black,transparent 85%);
+/* Deep atmospheric glow */
+
+.background-glow {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+
+    filter: blur(100px);
+    opacity: 0.48;
+
+    will-change: transform;
 }
 
-.glow{
-    position:absolute;
-    width:450px;
-    height:450px;
-    border-radius:50%;
-    filter:blur(130px);
-    opacity:.15;
-    animation:glowFloat 20s ease-in-out infinite alternate;
+.glow-one {
+    top: -300px;
+    left: -250px;
+
+    background: radial-gradient(
+        circle,
+        rgba(25,120,255,0.30),
+        transparent 70%
+    );
+
+    animation: glow-one-move 32s ease-in-out infinite alternate;
 }
 
-.glow.one{background:#4f86ba;top:-200px;left:-200px;}
-.glow.two{background:#8b9eb5;right:-200px;top:40%;animation-delay:-8s;}
-.glow.three{background:#315c91;bottom:-250px;left:30%;animation-delay:-4s;}
+.glow-two {
+    top: 20%;
+    right: -350px;
 
-@keyframes glowFloat{
-    to{transform:translate(150px,100px) scale(1.2);}
+    background: radial-gradient(
+        circle,
+        rgba(110,175,245,0.18),
+        transparent 70%
+    );
+
+    animation: glow-two-move 38s ease-in-out infinite alternate;
 }
 
-#particles{
-    position:fixed;
-    inset:0;
-    z-index:-3;
-    pointer-events:none;
-    opacity:.55;
+.glow-three {
+    bottom: -400px;
+    left: 15%;
+
+    background: radial-gradient(
+        circle,
+        rgba(20,85,210,0.25),
+        transparent 70%
+    );
+
+    animation: glow-three-move 35s ease-in-out infinite alternate;
 }
 
-/* Navbar */
-
-.navbar{
-    position:fixed;
-    top:0;
-    width:100%;
-    z-index:1000;
-    padding:20px 7%;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    background:rgba(16,23,34,.78);
-    backdrop-filter:blur(22px);
-    border-bottom:1px solid var(--border);
+@keyframes glow-one-move {
+    from { transform: translate3d(0,0,0); }
+    to { transform: translate3d(250px,220px,0); }
 }
 
-body.light .navbar{
-    background:rgba(237,241,245,.85);
+@keyframes glow-two-move {
+    from { transform: translate3d(0,0,0); }
+    to { transform: translate3d(-220px,180px,0); }
 }
 
-.logo{
-    font-family:'Playfair Display',serif;
-    font-size:27px;
-    font-weight:500;
-    letter-spacing:-1px;
+@keyframes glow-three-move {
+    from { transform: translate3d(0,0,0); }
+    to { transform: translate3d(180px,-180px,0); }
 }
 
-.logo span{color:var(--gold);font-style:italic;}
+/* Moving luminous lines */
 
-.nav-links{
-    display:flex;
-    align-items:center;
-    gap:28px;
-}
+.light-beam {
+    position: absolute;
+    width: 1px;
+    height: 80vh;
 
-.nav-links a{
-    font-size:12px;
-    letter-spacing:.5px;
-    color:var(--muted);
-    transition:.3s;
-}
+    top: -10%;
+    left: 20%;
 
-.nav-links a:hover{color:var(--gold);}
+    transform: rotate(25deg);
 
-.nav-actions{display:flex;gap:12px;}
-
-.theme-btn,.menu-btn{
-    width:40px;
-    height:40px;
-    border:1px solid var(--border);
-    border-radius:50%;
-    background:var(--card);
-    color:var(--text);
-    display:grid;
-    place-items:center;
-    font-size:17px;
-    transition:.3s;
-}
-
-.theme-btn:hover,.menu-btn:hover{
-    transform:rotate(12deg);
-    border-color:var(--gold);
-}
-
-.menu-btn{display:none;}
-
-/* Common */
-
-section{
-    padding:110px 8%;
-    position:relative;
-}
-
-.container{max-width:1200px;margin:auto;}
-
-.section-label{
-    font-size:11px;
-    letter-spacing:3px;
-    color:var(--gold);
-    text-transform:uppercase;
-    margin-bottom:22px;
-}
-
-.section-title{
-    font-family:'Playfair Display',serif;
-    font-size:clamp(36px,5vw,65px);
-    font-weight:400;
-    letter-spacing:-1.5px;
-    line-height:1.13;
-    margin-bottom:25px;
-}
-
-.section-title em{
-    color:var(--gold);
-    font-weight:400;
-}
-
-.section-desc{
-    color:var(--muted);
-    font-size:15px;
-    line-height:1.9;
-    max-width:620px;
-}
-
-.btn{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:12px;
-    padding:15px 25px;
-    border-radius:50px;
-    border:1px solid var(--border);
-    font-size:12px;
-    font-weight:600;
-    letter-spacing:.3px;
-    transition:.35s;
-}
-
-.btn-primary{
-    background:#b4d0e9;
-    color:#152333;
-    border-color:transparent;
-}
-
-.btn-primary:hover{
-    transform:translateY(-4px);
-    box-shadow:0 12px 35px rgba(110,165,220,.24);
-}
-
-.btn-outline:hover{
-    border-color:var(--gold);
-    color:var(--gold);
-    transform:translateY(-4px);
-}
-
-/* Hero */
-
-.hero{
-    min-height:100vh;
-    padding-top:145px;
-    display:flex;
-    align-items:center;
-}
-
-.hero-grid{
-    max-width:1200px;
-    width:100%;
-    margin:auto;
-    display:grid;
-    grid-template-columns:1.05fr .95fr;
-    gap:65px;
-    align-items:center;
-}
-
-.hero-eyebrow{
-    display:flex;
-    align-items:center;
-    gap:14px;
-    color:var(--gold);
-    font-size:11px;
-    letter-spacing:2px;
-    margin-bottom:28px;
-}
-
-.hero-eyebrow:before{
-    content:"";
-    width:35px;
-    height:1px;
-    background:var(--gold);
-}
-
-.hero h1{
-    font-family:'Playfair Display',serif;
-    font-weight:400;
-    font-size:clamp(54px,7.5vw,100px);
-    line-height:.99;
-    letter-spacing:-3px;
-}
-
-.hero h1 em{color:#a8cbed;font-weight:400;}
-
-.hero-subtitle{
-    margin-top:28px;
-    font-size:17px;
-    color:var(--muted);
-}
-
-.typing{color:#9bb5d1;font-weight:600;}
-
-.hero-description{
-    max-width:520px;
-    color:var(--muted);
-    line-height:1.9;
-    font-size:14px;
-    margin-top:22px;
-}
-
-.hero-buttons{
-    display:flex;
-    gap:14px;
-    flex-wrap:wrap;
-    margin-top:35px;
-}
-
-.hero-socials{
-    display:flex;
-    gap:23px;
-    margin-top:35px;
-    font-size:12px;
-    color:var(--muted);
-}
-
-.hero-socials a:hover{color:var(--gold);}
-
-/* Interactive 3D Profile */
-
-.photo-stage{
-    perspective:1400px;
-    position:relative;
-    min-height:550px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    touch-action:pan-y;
-}
-
-.photo-orbit{
-    position:absolute;
-    width:430px;
-    height:430px;
-    border-radius:50%;
-    border:1px solid rgba(165,205,240,.23);
-    animation:orbit 50s linear infinite;
-}
-
-.photo-orbit:before{
-    content:"";
-    position:absolute;
-    inset:35px;
-    border-radius:50%;
-    border:1px dashed rgba(145,180,215,.25);
-}
-
-.photo-orbit:after{
-    content:"✦";
-    position:absolute;
-    right:55px;
-    top:35px;
-    font-size:25px;
-    color:var(--gold);
-}
-
-@keyframes orbit{to{transform:rotate(360deg);}}
-
-.photo-card{
-    position:relative;
-    width:340px;
-    height:445px;
-    transform-style:preserve-3d;
-    transform:rotateY(-10deg) rotateX(4deg);
-    transition:transform .15s ease-out;
-    cursor:grab;
-    user-select:none;
-}
-
-.photo-card:active{cursor:grabbing;}
-
-.photo-card-inner{
-    position:absolute;
-    inset:0;
-    border-radius:26px;
-    overflow:hidden;
-    border:1px solid rgba(170,210,245,.35);
-    background:var(--bg2);
-    box-shadow:var(--shadow);
-    transform-style:preserve-3d;
-}
-
-.photo-card-inner:before{
-    content:"";
-    position:absolute;
-    inset:-150%;
-    background:conic-gradient(
-        from 0deg,
+    background: linear-gradient(
+        to bottom,
         transparent,
-        rgba(150,200,240,.32),
-        transparent,
-        rgba(190,205,220,.20),
+        rgba(85,185,255,0.0),
+        rgba(85,185,255,0.15),
+        rgba(190,220,255,0.30),
+        rgba(85,185,255,0.04),
         transparent
     );
-    animation:cardShine 14s linear infinite;
+
+    box-shadow: 0 0 20px rgba(85,185,255,0.06);
+
+    animation: beam-drift 25s ease-in-out infinite alternate;
 }
 
-@keyframes cardShine{to{transform:rotate(360deg);}}
+.light-beam-two {
+    left: 72%;
+    height: 95vh;
+    opacity: 0.65;
 
-.photo-content{
-    position:absolute;
-    inset:8px;
-    border-radius:20px;
-    overflow:hidden;
-    transform:translateZ(25px);
+    animation-delay: 4s;
+    animation-duration: 32s;
 }
 
-.photo-content img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    object-position:center;
-    display:block;
-    transition:transform .7s;
-    pointer-events:none;
+.light-beam-three {
+    left: 48%;
+    height: 60vh;
+    opacity: 0.35;
+
+    animation-delay: 8s;
+    animation-duration: 28s;
 }
 
-.photo-card:hover .photo-content img{transform:scale(1.04);}
-
-.photo-gradient{
-    position:absolute;
-    inset:0;
-    background:linear-gradient(to top,rgba(10,15,22,.97) 0%,rgba(10,15,22,.15) 60%,transparent 100%);
-}
-
-.photo-details{
-    position:absolute;
-    left:25px;
-    right:25px;
-    bottom:26px;
-    color:#f5f9fd;
-    transform:translateZ(55px);
-}
-
-.photo-details .mini-label{
-    font-size:10px;
-    letter-spacing:2px;
-    color:#b4d5f1;
-}
-
-.photo-details h2{
-    font-family:'Playfair Display',serif;
-    font-weight:400;
-    font-size:32px;
-    margin-top:8px;
-}
-
-.photo-details p{
-    font-size:12px;
-    color:#c7d4e1;
-    margin-top:7px;
-}
-
-.photo-badge{
-    position:absolute;
-    padding:13px 17px;
-    background:rgba(20,31,45,.86);
-    border:1px solid rgba(160,200,235,.23);
-    border-radius:14px;
-    color:#d7e8f7;
-    font-size:11px;
-    backdrop-filter:blur(16px);
-    box-shadow:var(--shadow);
-    z-index:5;
-    animation:badgeFloat 5s ease-in-out infinite;
-}
-
-.badge-one{top:55px;left:-30px;}
-.badge-two{right:-25px;bottom:65px;animation-delay:-2.5s;}
-.badge-three{right:5px;top:45px;animation-delay:-1s;}
-
-@keyframes badgeFloat{50%{transform:translateY(-12px);}}
-
-.drag-note{
-    position:absolute;
-    bottom:5px;
-    text-align:center;
-    color:var(--muted);
-    font-size:10px;
-    letter-spacing:1px;
-}
-
-/* About */
-
-.about-grid{
-    display:grid;
-    grid-template-columns:.8fr 1.2fr;
-    gap:80px;
-    align-items:start;
-}
-
-.about-quote{
-    font-family:'Playfair Display',serif;
-    font-size:clamp(26px,3.5vw,42px);
-    line-height:1.5;
-    color:var(--gold);
-    font-style:italic;
-}
-
-.about-text{
-    color:var(--muted);
-    font-size:14px;
-    line-height:2;
-}
-
-.about-text p+p{margin-top:18px;}
-
-.signature{
-    margin-top:25px;
-    font-family:'Playfair Display',serif;
-    font-size:23px;
-    font-style:italic;
-    color:var(--rose);
-}
-
-/* YouTube */
-
-.youtube-section{
-    background:linear-gradient(180deg,transparent,rgba(75,130,190,.045),transparent);
-}
-
-.youtube-card{
-    margin-top:45px;
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:35px;
-    padding:35px;
-    border-radius:27px;
-    background:var(--card);
-    border:1px solid var(--border);
-    align-items:center;
-    transition:.4s;
-}
-
-.youtube-card:hover{
-    border-color:rgba(175,210,240,.35);
-    box-shadow:var(--shadow);
-    transform:translateY(-4px);
-}
-
-.youtube-art{
-    min-height:280px;
-    border-radius:22px;
-    background:
-        radial-gradient(circle at 30% 25%,rgba(150,195,235,.25),transparent 40%),
-        radial-gradient(circle at 75% 75%,rgba(130,155,190,.20),transparent 45%),
-        linear-gradient(135deg,#172230,#253448);
-    display:grid;
-    place-items:center;
-    overflow:hidden;
-    position:relative;
-}
-
-.youtube-art:before,.youtube-art:after{
-    content:"";
-    position:absolute;
-    width:220px;
-    height:220px;
-    border-radius:50%;
-    border:1px solid rgba(175,210,240,.25);
-    animation:orbit 25s linear infinite;
-}
-
-.youtube-art:after{
-    width:300px;
-    height:300px;
-    animation-direction:reverse;
-    border-color:rgba(145,175,210,.22);
-}
-
-.youtube-play{
-    width:82px;
-    height:82px;
-    border-radius:50%;
-    display:grid;
-    place-items:center;
-    background:rgba(150,195,235,.12);
-    border:1px solid rgba(190,220,245,.35);
-    color:#dceafa;
-    font-size:29px;
-    backdrop-filter:blur(10px);
-    z-index:2;
-    transition:.35s;
-}
-
-.youtube-art:hover .youtube-play{
-    transform:scale(1.15);
-    background:rgba(150,195,235,.25);
-}
-
-.youtube-content .mini-label{
-    font-size:11px;
-    letter-spacing:2px;
-    color:#a5c8e8;
-}
-
-.youtube-content h3{
-    font-family:'Playfair Display',serif;
-    font-size:38px;
-    font-weight:400;
-    margin-top:17px;
-}
-
-.youtube-content p{
-    color:var(--muted);
-    font-size:14px;
-    line-height:1.9;
-    margin:18px 0 27px;
-}
-
-/* Education */
-
-.education-card{
-    margin-top:45px;
-    display:grid;
-    grid-template-columns:auto 1fr auto;
-    gap:25px;
-    align-items:center;
-    padding:35px;
-    border-radius:25px;
-    border:1px solid var(--border);
-    background:var(--card);
-    transition:.4s;
-}
-
-.education-card:hover{
-    transform:translateY(-6px);
-    border-color:var(--gold);
-    box-shadow:var(--shadow);
-}
-
-.edu-icon{
-    width:65px;
-    height:65px;
-    border-radius:19px;
-    display:grid;
-    place-items:center;
-    background:rgba(150,195,235,.13);
-    color:#a5c8e8;
-    font-size:27px;
-}
-
-.edu-content h3{
-    font-family:'Playfair Display',serif;
-    font-size:27px;
-    font-weight:400;
-}
-
-.edu-content p{
-    color:var(--muted);
-    line-height:1.8;
-    font-size:13px;
-    margin-top:10px;
-}
-
-.edu-badge{
-    padding:10px 15px;
-    border:1px solid var(--border);
-    border-radius:50px;
-    color:var(--gold);
-    font-size:11px;
-    white-space:nowrap;
-}
-
-/* Interests */
-
-.interest-grid{
-    margin-top:50px;
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
-}
-
-.interest-card{
-    padding:32px;
-    border:1px solid var(--border);
-    background:var(--card);
-    border-radius:23px;
-    position:relative;
-    overflow:hidden;
-    transition:.4s;
-}
-
-.interest-card:after{
-    content:"";
-    position:absolute;
-    width:150px;
-    height:150px;
-    border-radius:50%;
-    background:var(--gold);
-    opacity:.05;
-    filter:blur(70px);
-    right:-50px;
-    top:-50px;
-    transition:.4s;
-}
-
-.interest-card:hover{
-    transform:translateY(-8px);
-    border-color:rgba(155,200,240,.4);
-}
-
-.interest-card:hover:after{opacity:.2;}
-
-.interest-icon{
-    width:55px;
-    height:55px;
-    border-radius:17px;
-    display:grid;
-    place-items:center;
-    font-size:23px;
-    margin-bottom:25px;
-}
-
-.gold-icon{background:rgba(150,195,235,.13);color:#a9cbed;}
-.rose-icon{background:rgba(165,185,210,.13);color:#b4c8df;}
-.cream-icon{background:rgba(210,225,240,.10);color:#d0e0ef;}
-
-.interest-card h3{
-    font-family:'Playfair Display',serif;
-    font-size:25px;
-    font-weight:400;
-}
-
-.interest-card p{
-    color:var(--muted);
-    font-size:13px;
-    line-height:1.9;
-    margin-top:15px;
-}
-
-/* Creative */
-
-.creative-box{
-    margin-top:45px;
-    padding:55px;
-    border-radius:30px;
-    border:1px solid var(--border);
-    background:
-        radial-gradient(circle at 15% 20%,rgba(150,195,235,.11),transparent 40%),
-        radial-gradient(circle at 90% 80%,rgba(135,160,190,.10),transparent 40%),
-        var(--card);
-    display:grid;
-    grid-template-columns:1fr auto;
-    gap:40px;
-    align-items:center;
-}
-
-.creative-box h3{
-    font-family:'Playfair Display',serif;
-    font-size:clamp(30px,4vw,50px);
-    font-weight:400;
-    line-height:1.3;
-}
-
-.creative-box h3 em{color:#a5c8e8;}
-
-.creative-box p{
-    max-width:600px;
-    color:var(--muted);
-    font-size:14px;
-    line-height:1.9;
-    margin-top:20px;
-}
-
-.creative-symbol{
-    font-size:115px;
-    color:#a5c8e8;
-    opacity:.7;
-    animation:badgeFloat 6s ease-in-out infinite;
-}
-
-/* Contact */
-
-.contact-section{padding-bottom:75px;}
-
-.contact-box{
-    padding:75px 30px;
-    text-align:center;
-    border:1px solid var(--border);
-    border-radius:30px;
-    background:
-        radial-gradient(circle at 50% 0,rgba(150,195,235,.12),transparent 45%),
-        var(--card);
-}
-
-.contact-box .section-title{
-    max-width:700px;
-    margin:0 auto 25px;
-}
-
-.contact-box .section-desc{margin:0 auto;}
-
-.contact-buttons{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:15px;
-    margin-top:35px;
-}
-
-.contact-details{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:25px;
-    margin-top:35px;
-    font-size:12px;
-    color:var(--muted);
-}
-
-.contact-details a:hover{color:var(--gold);}
-
-/* Footer */
-
-footer{
-    padding:27px 8%;
-    border-top:1px solid var(--border);
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:20px;
-    color:var(--muted);
-    font-size:11px;
-}
-
-.footer-logo{
-    font-family:'Playfair Display',serif;
-    font-size:21px;
-    font-style:italic;
-    color:var(--text);
-}
-
-/* Reveal */
-
-.reveal{
-    opacity:0;
-    transform:translateY(35px);
-    transition:opacity .8s ease,transform .8s ease;
-}
-
-.reveal.active{opacity:1;transform:translateY(0);}
-.delay1{transition-delay:.12s;}
-.delay2{transition-delay:.24s;}
-.delay3{transition-delay:.36s;}
-
-/* Scrollbar */
-
-::-webkit-scrollbar{width:7px;}
-::-webkit-scrollbar-track{background:var(--bg);}
-::-webkit-scrollbar-thumb{background:linear-gradient(#a5c8e8,#657f9e);border-radius:10px;}
-
-body.light .photo-badge{
-    background:rgba(245,249,253,.94);
-    color:#38536d;
-}
-
-body.light .photo-details{color:#fff;}
-
-/* Responsive */
-
-@media(max-width:950px){
-    .hero-grid{grid-template-columns:1fr;text-align:center;gap:55px;}
-    .hero-eyebrow,.hero-buttons,.hero-socials{justify-content:center;}
-    .hero-description{margin-left:auto;margin-right:auto;}
-    .about-grid{grid-template-columns:1fr;gap:35px;}
-    .interest-grid{grid-template-columns:repeat(2,1fr);}
-    .creative-box{grid-template-columns:1fr;}
-    .creative-symbol{display:none;}
-}
-
-@media(max-width:700px){
-    .navbar{padding:16px 5%;}
-
-    .nav-links{
-        position:absolute;
-        top:75px;
-        left:5%;
-        right:5%;
-        display:none;
-        flex-direction:column;
-        align-items:flex-start;
-        padding:25px;
-        gap:23px;
-        border:1px solid var(--border);
-        border-radius:20px;
-        background:var(--bg2);
-        box-shadow:var(--shadow);
+@keyframes beam-drift {
+    from {
+        transform: rotate(25deg) translate3d(-30px,0,0);
+        opacity: 0.25;
     }
 
-    .nav-links.open{display:flex;}
-    .menu-btn{display:grid;}
-    section{padding:85px 6%;}
-    .hero{padding-top:125px;}
-    .hero h1{letter-spacing:-1.5px;}
-    .photo-stage{min-height:460px;}
-    .photo-card{width:275px;height:365px;}
-    .photo-orbit{width:320px;height:320px;}
-    .badge-one{left:-8px;}
-    .badge-two{right:-5px;}
-    .badge-three{right:0;}
-    .youtube-card{grid-template-columns:1fr;padding:23px;}
-    .education-card{grid-template-columns:auto 1fr;padding:25px;gap:18px;}
-    .edu-badge{grid-column:1/-1;width:max-content;}
-    .interest-grid{grid-template-columns:1fr;}
-    .creative-box{padding:30px;}
-    .contact-box{padding:50px 20px;}
-    footer{flex-direction:column;text-align:center;}
-}
-
-@media(prefers-reduced-motion:reduce){
-    *,*::before,*::after{
-        animation-duration:.01ms!important;
-        animation-iteration-count:1!important;
-        scroll-behavior:auto!important;
-        transition-duration:.01ms!important;
+    to {
+        transform: rotate(25deg) translate3d(60px,0,0);
+        opacity: 0.75;
     }
 }
+
+/* Animated technical grid */
+
+.background-grid {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    inset: -50%;
+
+    background-image:
+        linear-gradient(
+            rgba(100,165,225,0.065) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(100,165,225,0.065) 1px,
+            transparent 1px
+        );
+
+    background-size: 70px 70px;
+
+    transform: perspective(900px) rotateX(56deg);
+
+    transform-origin: center center;
+
+    mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        black 25%,
+        black 75%,
+        transparent
+    );
+
+    animation: grid-moving 45s linear infinite;
+}
+
+@keyframes grid-moving {
+    from {
+        transform: perspective(900px) rotateX(56deg)
+                   translate3d(0,0,0);
+    }
+
+    to {
+        transform: perspective(900px) rotateX(56deg)
+                   translate3d(0,70px,0);
+    }
+}
+
+/* Large graphic orbit */
+
+.background-orbit {
+    position: absolute;
+
+    width: 750px;
+    height: 750px;
+
+    left: 50%;
+    top: 8%;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+    border: 1px solid rgba(110,185,250,0.09);
+}
+
+.background-orbit::before {
+    content: "";
+    position: absolute;
+    inset: 65px;
+
+    border-radius: 50%;
+    border: 1px solid rgba(160,205,245,0.075);
+}
+
+.background-orbit::after {
+    content: "";
+    position: absolute;
+    inset: 145px;
+
+    border-radius: 50%;
+    border: 1px dashed rgba(85,185,255,0.10);
+}
+
+/* Orbiting lights */
+
+.orbit-light {
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    top: 50%;
+    left: 50%;
+
+    background: #88d5ff;
+
+    box-shadow:
+        0 0 10px #55b9ff,
+        0 0 25px #55b9ff,
+        0 0 50px rgba(85,185,255,0.45);
+
+    animation: orbit-light-one 28s linear infinite;
+}
+
+.orbit-light-two {
+    width: 5px;
+    height: 5px;
+
+    background: #d3e8ff;
+
+    animation: orbit-light-two 35s linear infinite;
+}
+
+@keyframes orbit-light-one {
+    from {
+        transform: rotate(0deg) translateX(375px);
+    }
+
+    to {
+        transform: rotate(360deg) translateX(375px);
+    }
+}
+
+@keyframes orbit-light-two {
+    from {
+        transform: rotate(180deg) translateX(285px);
+    }
+
+    to {
+        transform: rotate(540deg) translateX(285px);
+    }
+}
+
+/* Light particles */
+
+.particles {
+    position: absolute;
+    inset: 0;
+}
+
+.particle {
+    position: absolute;
+
+    width: 3px;
+    height: 3px;
+
+    border-radius: 50%;
+
+    background: #8acfff;
+
+    box-shadow:
+        0 0 8px rgba(85,185,255,0.8),
+        0 0 20px rgba(85,185,255,0.35);
+
+    animation: particle-blink 4s ease-in-out infinite alternate;
+}
+
+.particle:nth-child(1)  { top: 10%; left: 14%; }
+.particle:nth-child(2)  { top: 25%; left: 85%; animation-delay: 1s; }
+.particle:nth-child(3)  { top: 42%; left: 22%; animation-delay: 2s; }
+.particle:nth-child(4)  { top: 65%; left: 70%; animation-delay: 0.7s; }
+.particle:nth-child(5)  { top: 78%; left: 28%; animation-delay: 1.5s; }
+.particle:nth-child(6)  { top: 18%; left: 60%; animation-delay: 2.7s; }
+.particle:nth-child(7)  { top: 53%; left: 90%; animation-delay: 1.2s; }
+.particle:nth-child(8)  { top: 88%; left: 78%; animation-delay: 2.4s; }
+.particle:nth-child(9)  { top: 34%; left: 48%; animation-delay: 0.4s; }
+.particle:nth-child(10) { top: 72%; left: 10%; animation-delay: 3s; }
+.particle:nth-child(11) { top: 6%; left: 75%; animation-delay: 1.7s; }
+.particle:nth-child(12) { top: 92%; left: 45%; animation-delay: 2.2s; }
+
+@keyframes particle-blink {
+    from {
+        opacity: 0.18;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 0.9;
+        transform: scale(1.5);
+    }
+}
+
+/* Background depth */
+
+.background-depth {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 30%,
+            rgba(0,0,0,0.12) 100%
+        );
+}
+
+/* =========================================================
+   GENERAL LAYOUT
+========================================================= */
+
+.container {
+    width: min(1120px, calc(100% - 44px));
+    margin: 0 auto;
+}
+
+.section {
+    position: relative;
+    padding: 105px 0;
+}
+
+.section-heading {
+    margin-bottom: 45px;
+}
+
+.section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+
+    color: var(--blue);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+
+    margin-bottom: 18px;
+}
+
+.section-label::before {
+    content: "";
+
+    width: 25px;
+    height: 1px;
+
+    background: var(--blue);
+
+    box-shadow: 0 0 8px var(--blue);
+}
+
+.section-title {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(32px, 5vw, 55px);
+    font-weight: 600;
+
+    line-height: 1.12;
+    letter-spacing: -1.6px;
+}
+
+.section-title .italic-word {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--blue-light);
+}
+
+.section-description {
+    max-width: 620px;
+
+    margin-top: 18px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    z-index: 100;
+
+    border-bottom: 1px solid transparent;
+
+    transition:
+        background 250ms ease,
+        border-color 250ms ease;
+}
+
+.navbar.scrolled {
+    background: rgba(7,11,20,0.84);
+
+    border-color: var(--border);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+[data-theme="light"] .navbar.scrolled {
+    background: rgba(237,243,250,0.88);
+}
+
+.nav-inner {
+    height: 78px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.logo-symbol {
+    width: 35px;
+    height: 35px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 11px;
+
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #167bd2,
+        #8bd2ff
+    );
+
+    box-shadow: 0 0 22px rgba(45,151,255,0.25);
+}
+
+.logo-secondary {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--text-secondary);
+
+    transition: color 250ms ease;
+}
+
+.nav-links a:hover {
+    color: var(--blue-light);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.theme-toggle,
+.menu-toggle {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    cursor: pointer;
+
+    border-radius: 13px;
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+
+    transition:
+        transform 250ms ease,
+        border-color 250ms ease,
+        background 250ms ease;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px);
+
+    border-color: var(--border-blue);
+    background: var(--glow);
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 20px;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.btn {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 14px 23px;
+
+    border-radius: 13px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    overflow: hidden;
+    cursor: pointer;
+
+    transition:
+        transform 220ms ease,
+        box-shadow 220ms ease,
+        background 220ms ease,
+        border-color 220ms ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-primary {
+    color: #06111e;
+
+    background: linear-gradient(
+        135deg,
+        #56b9ff,
+        #c2e3ff
+    );
+
+    box-shadow:
+        0 8px 26px rgba(45,151,255,0.19),
+        inset 0 1px 0 rgba(255,255,255,0.45);
+}
+
+.btn-primary:hover {
+    box-shadow:
+        0 12px 35px rgba(45,151,255,0.32),
+        inset 0 1px 0 rgba(255,255,255,0.45);
+}
+
+.btn-secondary {
+    color: var(--text);
+
+    background: var(--surface-soft);
+
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+    background: var(--glow);
+    border-color: var(--border-blue);
+}
+
+/* =========================================================
+   TAP FLASH
+========================================================= */
+
+.tap-flash {
+    position: fixed;
+    z-index: 9999;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    background: radial-gradient(
+        circle,
+        rgba(150,220,255,0.70),
+        rgba(85,185,255,0.28) 40%,
+        rgba(85,185,255,0.04) 70%,
+        transparent
+    );
+
+    filter: blur(2px);
+
+    transform: translate(-50%,-50%) scale(0.3);
+
+    animation: tap-flash 400ms ease-out forwards;
+}
+
+@keyframes tap-flash {
+    0% {
+        opacity: 0;
+        transform: translate(-50%,-50%) scale(0.3);
+    }
+
+    35% {
+        opacity: 1;
+        transform: translate(-50%,-50%) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%,-50%) scale(1.4);
+    }
+}
+
+/* =========================================================
+   HERO / INTRODUCTION
+========================================================= */
+
+.hero {
+    min-height: 100vh;
+
+    padding-top: 125px;
+    padding-bottom: 70px;
+
+    display: flex;
+    align-items: center;
+
+    position: relative;
+}
+
+.hero-layout {
+    display: grid;
+
+    grid-template-columns: 1.05fr 0.95fr;
+
+    gap: 45px;
+
+    align-items: center;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 9px 15px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.7px;
+
+    color: var(--blue-light);
+
+    border: 1px solid var(--border-blue);
+
+    background: rgba(45,151,255,0.08);
+
+    margin-bottom: 27px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #62c8ff;
+
+    box-shadow: 0 0 10px #62c8ff;
+
+    animation: status-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+    0%,100% { opacity: 0.45; }
+    50% { opacity: 1; }
+}
+
+.hero-title {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(46px, 7vw, 78px);
+
+    font-weight: 700;
+
+    line-height: 1.04;
+
+    letter-spacing: -3.6px;
+
+    margin-bottom: 23px;
+}
+
+.hero-title .name {
+    display: block;
+
+    background: linear-gradient(
+        100deg,
+        #edf5ff 0%,
+        #a7d8ff 30%,
+        #55b9ff 60%,
+        #d5e8fb 90%
+    );
+
+    background-size: 200% auto;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+
+    animation: text-shimmer 9s ease-in-out infinite alternate;
+}
+
+[data-theme="light"] .hero-title .name {
+    background-image: linear-gradient(
+        100deg,
+        #102039,
+        #197ed1,
+        #526c88
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+@keyframes text-shimmer {
+    from { background-position: 0% center; }
+    to { background-position: 100% center; }
+}
+
+.hero-title .italic-intro {
+    font-family: "Playfair Display", serif;
+
+    font-style: italic;
+    font-weight: 500;
+
+    color: var(--blue-light);
+}
+
+.hero-description {
+    max-width: 560px;
+
+    font-size: 15px;
+    line-height: 1.95;
+
+    color: var(--text-secondary);
+
+    margin-bottom: 32px;
+}
+
+.hero-description strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hero-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 23px;
+
+    margin-top: 42px;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--text-muted);
+
+    font-size: 12px;
+}
+
+.meta-icon {
+    color: var(--blue);
+    font-size: 16px;
+}
+
+/* =========================================================
+   3D PROFILE PHOTO
+========================================================= */
+
+.hero-visual {
+    position: relative;
+
+    min-height: 480px;
+
+    display: grid;
+    place-items: center;
+
+    perspective: 1300px;
+
+    z-index: 2;
+}
+
+/* Rotating graphic behind the photo */
+
+.photo-orbit {
+    position: absolute;
+
+    width: 400px;
+    height: 400px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(85,185,255,0.16);
+
+    animation: photo-orbit-rotate 45s linear infinite;
+}
+
+.photo-orbit::before {
+    content: "";
+
+    position: absolute;
+    inset: 35px;
+
+    border-radius: 50%;
+
+    border: 1px dashed rgba(160,205,245,0.16);
+}
+
+.photo-orbit::after {
+    content: "";
+
+    position: absolute;
+    inset: 90px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(85,185,255,0.11);
+}
+
+@keyframes photo-orbit-rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Photo card frame */
+
+.photo-3d-wrap {
+    position: relative;
+
+    width: min(330px, 85%);
+
+    aspect-ratio: 4 / 5;
+
+    perspective: 1200px;
+
+    cursor: grab;
+
+    touch-action: pan-y;
+
+    z-index: 3;
+}
+
+.photo-3d-wrap:active {
+    cursor: grabbing;
+}
+
+.photo-3d-card {
+    position: absolute;
+    inset: 0;
+
+    transform-style: preserve-3d;
+
+    will-change: transform;
+
+    border-radius: 26px;
+
+    transition:
+        box-shadow 300ms ease;
+
+    box-shadow:
+        0 35px 90px rgba(0,0,0,0.38),
+        0 0 45px rgba(45,151,255,0.15);
+}
+
+.photo-3d-wrap:hover .photo-3d-card {
+    box-shadow:
+        0 40px 95px rgba(0,0,0,0.42),
+        0 0 65px rgba(45,151,255,0.22);
+}
+
+/* Front and back surfaces */
+
+.photo-face {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+
+    border-radius: 26px;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    border: 1px solid rgba(160,205,245,0.30);
+
+    background: linear-gradient(
+        145deg,
+        #17304d,
+        #0b1424
+    );
+}
+
+.photo-face.front {
+    transform: rotateY(0deg) translateZ(1px);
+}
+
+.photo-face.back {
+    transform: rotateY(180deg) translateZ(1px);
+}
+
+.photo-face img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+.photo-face::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(5,12,24,0.65),
+        transparent 38%
+    );
+
+    pointer-events: none;
+}
+
+.photo-card-info {
+    position: absolute;
+
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+
+    z-index: 3;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    color: white;
+
+    transform: translateZ(25px);
+}
+
+.photo-card-info h3 {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.photo-card-info p {
+    margin-top: 5px;
+
+    color: rgba(230,240,255,0.78);
+
+    font-size: 11px;
+}
+
+.photo-card-badge {
+    padding: 7px 10px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    background: rgba(85,185,255,0.15);
+
+    border: 1px solid rgba(120,200,255,0.35);
+
+    backdrop-filter: blur(10px);
+}
+
+/* Photo frame lighting */
+
+.photo-frame-light {
+    position: absolute;
+    inset: -1px;
+
+    border-radius: 27px;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+        135deg,
+        rgba(130,210,255,0.38),
+        transparent 25%,
+        transparent 65%,
+        rgba(150,200,255,0.20)
+    );
+
+    opacity: 0.8;
+}
+
+/* Floating labels */
+
+.floating-label {
+    position: absolute;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px 16px;
+
+    border-radius: 15px;
+
+    background: var(--surface-solid);
+
+    border: 1px solid var(--border-blue);
+
+    box-shadow: var(--shadow);
+
+    animation: floating-label 6s ease-in-out infinite;
+}
+
+.floating-label.one {
+    top: 35px;
+    right: -5px;
+}
+
+.floating-label.two {
+    bottom: 35px;
+    left: -5px;
+
+    animation-delay: 1.5s;
+}
+
+@keyframes floating-label {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+.floating-icon {
+    width: 36px;
+    height: 36px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 11px;
+
+    color: var(--blue-light);
+
+    background: rgba(45,151,255,0.12);
+
+    border: 1px solid rgba(85,185,255,0.16);
+}
+
+.floating-label strong {
+    display: block;
+    font-size: 12px;
+}
+
+.floating-label small {
+    display: block;
+
+    margin-top: 4px;
+
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+.photo-hint {
+    position: absolute;
+
+    bottom: 0;
+
+    font-size: 11px;
+
+    color: var(--text-muted);
+
+    letter-spacing: 0.5px;
+}
+
+/* =========================================================
+   ABOUT
+========================================================= */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.about-card {
+    padding: 34px;
+
+    border-radius: var(--radius-xl);
+
+    border: 1px solid var(--border);
+
+    background: var(--surface);
+
+    backdrop-filter: blur(12px);
+
+    transition:
+        border-color 260ms ease,
+        transform 260ms ease,
+        box-shadow 260ms ease;
+}
+
+.about-card:hover {
+    border-color: var(--border-blue);
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 20px 55px var(--glow);
+}
+
+.about-card h3 {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 23px;
+
+    margin-bottom: 18px;
+}
+
+.about-card p {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.about-highlight {
+    color: var(--blue-light);
+    font-weight: 600;
+}
+
+.about-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+
+    gap: 15px;
+
+    margin-top: 28px;
+}
+
+.stat-box {
+    padding: 19px;
+
+    border-radius: 15px;
+
+    border: 1px solid var(--border);
+
+    background: var(--surface-soft);
+}
+
+.stat-box strong {
+    display: block;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 24px;
+
+    color: var(--blue-light);
+}
+
+.stat-box span {
+    display: block;
+
+    margin-top: 7px;
+
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* =========================================================
+   EDUCATION
+========================================================= */
+
+.education-card {
+    position: relative;
+
+    display: flex;
+    gap: 25px;
+
+    padding: 34px;
+
+    border-radius: var(--radius-xl);
+
+    border: 1px solid var(--border);
+
+    background: var(--surface);
+
+    overflow: hidden;
+
+    transition:
+        border-color 260ms ease,
+        transform 260ms ease,
+        box-shadow 260ms ease;
+}
+
+.education-card:hover {
+    border-color: var(--border-blue);
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 20px 55px var(--glow);
+}
+
+.education-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 3px;
+    height: 100%;
+
+    background: linear-gradient(
+        to bottom,
+        var(--blue),
+        transparent
+    );
+}
+
+.education-icon {
+    flex-shrink: 0;
+
+    width: 60px;
+    height: 60px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 17px;
+
+    font-size: 24px;
+
+    color: var(--blue-light);
+
+    border: 1px solid var(--border-blue);
+
+    background: rgba(45,151,255,0.10);
+}
+
+.education-content h3 {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 24px;
+
+    margin-bottom: 11px;
+}
+
+.education-content h4 {
+    font-size: 15px;
+
+    color: var(--blue-light);
+
+    font-weight: 600;
+
+    margin-bottom: 11px;
+}
+
+.education-content p {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.education-tags {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    margin-top: 20px;
+}
+
+.tag {
+    padding: 8px 12px;
+
+    border-radius: 9px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    color: var(--text-secondary);
+
+    background: var(--surface-soft);
+
+    border: 1px solid var(--border);
+}
+
+/* =========================================================
+   INTERESTS
+========================================================= */
+
+.interests-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+
+    gap: 20px;
+}
+
+.interest-card {
+    position: relative;
+
+    padding: 29px;
+
+    min-height: 215px;
+
+    border-radius: var(--radius-lg);
+
+    border: 1px solid var(--border);
+
+    background: var(--surface);
+
+    overflow: hidden;
+
+    transition:
+        transform 280ms ease,
+        border-color 280ms ease,
+        box-shadow 280ms ease;
+}
+
+.interest-card:hover {
+    transform: translateY(-6px);
+
+    border-color: var(--border-blue);
+
+    box-shadow: 0 20px 50px var(--glow);
+}
+
+.interest-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 120px;
+    height: 120px;
+
+    right: -50px;
+    bottom: -50px;
+
+    border-radius: 50%;
+
+    background: var(--glow);
+
+    filter: blur(30px);
+
+    opacity: 0.5;
+}
+
+.interest-icon {
+    width: 48px;
+    height: 48px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 15px;
+
+    margin-bottom: 23px;
+
+    font-size: 22px;
+
+    color: var(--blue-light);
+
+    border: 1px solid var(--border-blue);
+
+    background: rgba(45,151,255,0.09);
+}
+
+.interest-card h3 {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 19px;
+
+    margin-bottom: 11px;
+}
+
+.interest-card p {
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    color: var(--text-secondary);
+}
+
+/* =========================================================
+   YOUTUBE
+========================================================= */
+
+.youtube-card {
+    display: grid;
+
+    grid-template-columns: 0.95fr 1.05fr;
+
+    gap: 35px;
+
+    align-items: center;
+
+    padding: 27px;
+
+    border-radius: var(--radius-xl);
+
+    border: 1px solid var(--border);
+
+    background: var(--surface);
+
+    transition:
+        border-color 260ms ease,
+        box-shadow 260ms ease;
+}
+
+.youtube-card:hover {
+    border-color: var(--border-blue);
+
+    box-shadow: 0 20px 60px var(--glow);
+}
+
+.youtube-image-wrap {
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 19px;
+
+    aspect-ratio: 16 / 10;
+
+    background: var(--surface-solid);
+}
+
+.youtube-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 650ms ease;
+}
+
+.youtube-card:hover .youtube-image {
+    transform: scale(1.04);
+}
+
+.youtube-content {
+    padding: 15px;
+}
+
+.youtube-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 12px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    color: #ff7777;
+
+    background: rgba(255,60,60,0.08);
+
+    border: 1px solid rgba(255,80,80,0.17);
+
+    margin-bottom: 19px;
+}
+
+.youtube-content h3 {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(24px,4vw,35px);
+
+    line-height: 1.2;
+
+    margin-bottom: 17px;
+}
+
+.youtube-content p {
+    color: var(--text-secondary);
+
+    line-height: 1.9;
+
+    font-size: 14px;
+
+    margin-bottom: 24px;
+}
+
+/* =========================================================
+   CREATIVE SECTION
+========================================================= */
+
+.creative-panel {
+    position: relative;
+
+    padding: 45px;
+
+    border-radius: var(--radius-xl);
+
+    border: 1px solid var(--border-blue);
+
+    background:
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(45,151,255,0.13),
+            transparent 50%
+        ),
+        var(--surface);
+
+    overflow: hidden;
+}
+
+.creative-panel::before {
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    right: -120px;
+    top: -120px;
+
+    border: 1px solid rgba(85,185,255,0.15);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 35px rgba(85,185,255,0.025),
+        0 0 0 70px rgba(85,185,255,0.02);
+}
+
+.creative-panel h3 {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 29px;
+
+    margin-bottom: 17px;
+}
+
+.creative-panel p {
+    max-width: 690px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    margin-bottom: 25px;
+}
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+.contact-card {
+    position: relative;
+
+    text-align: center;
+
+    padding: 70px 35px;
+
+    border-radius: 30px;
+
+    border: 1px solid var(--border-blue);
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(45,151,255,0.15),
+            transparent 60%
+        ),
+        var(--surface);
+
+    overflow: hidden;
+}
+
+.contact-card h2 {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(34px,5vw,54px);
+
+    letter-spacing: -1.7px;
+
+    margin-bottom: 20px;
+}
+
+.contact-card h2 em {
+    font-family: "Playfair Display", serif;
+
+    font-style: italic;
+
+    color: var(--blue-light);
+}
+
+.contact-card p {
+    max-width: 580px;
+
+    margin: 0 auto 30px;
+
+    color: var(--text-secondary);
+
+    line-height: 1.9;
+
+    font-size: 14px;
+}
+
+.contact-links {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 13px;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+    padding: 35px 0;
+
+    border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+}
+
+.footer p {
+    color: var(--text-muted);
+
+    font-size: 12px;
+}
+
+.footer-name {
+    color: var(--blue-light);
+    font-weight: 700;
+}
+
+/* =========================================================
+   SCROLL REVEAL
+========================================================= */
+
+.reveal {
+    opacity: 0;
+
+    transform: translateY(22px);
+
+    transition:
+        opacity 650ms ease,
+        transform 650ms cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal.visible {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+.reveal-delay-1 {
+    transition-delay: 100ms;
+}
+
+.reveal-delay-2 {
+    transition-delay: 180ms;
+}
+
+.reveal-delay-3 {
+    transition-delay: 260ms;
+}
+
+/* =========================================================
+   SCROLL PROGRESS
+========================================================= */
+
+.scroll-progress {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    z-index: 200;
+
+    height: 2px;
+
+    width: 0%;
+
+    background: linear-gradient(
+        90deg,
+        #1675d0,
+        #56b9ff,
+        #d4e8ff
+    );
+
+    box-shadow: 0 0 12px rgba(85,185,255,0.5);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .hero-layout {
+        gap: 25px;
+    }
+
+    .hero-title {
+        letter-spacing: -2.7px;
+    }
+
+    .photo-orbit {
+        width: 340px;
+        height: 340px;
+    }
+
+    .interests-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media (max-width: 760px) {
+
+    .container {
+        width: min(100% - 32px, 600px);
+    }
+
+    .section {
+        padding: 80px 0;
+    }
+
+    .nav-inner {
+        height: 70px;
+    }
+
+    .menu-toggle {
+        display: grid;
+        place-items: center;
+    }
+
+    .nav-links {
+        position: absolute;
+
+        top: 78px;
+        left: 16px;
+        right: 16px;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 0;
+
+        padding: 10px;
+
+        border-radius: 18px;
+
+        background: var(--surface-solid);
+
+        border: 1px solid var(--border);
+
+        box-shadow: var(--shadow);
+
+        opacity: 0;
+        visibility: hidden;
+
+        transform: translateY(-8px);
+
+        transition:
+            opacity 220ms ease,
+            visibility 220ms ease,
+            transform 220ms ease;
+    }
+
+    .nav-links.open {
+        opacity: 1;
+        visibility: visible;
+
+        transform: translateY(0);
+    }
+
+    .nav-links a {
+        padding: 15px;
+
+        border-radius: 11px;
+    }
+
+    .nav-links a:hover {
+        background: var(--surface-soft);
+    }
+
+    .hero {
+        min-height: auto;
+
+        padding-top: 125px;
+        padding-bottom: 65px;
+    }
+
+    /* Intro first, profile photo directly after */
+
+    .hero-layout {
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 45px;
+    }
+
+    .hero-content {
+        order: 1;
+
+        text-align: center;
+    }
+
+    .hero-visual {
+        order: 2;
+
+        min-height: 400px;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-meta {
+        justify-content: center;
+    }
+
+    .photo-3d-wrap {
+        width: min(300px,80%);
+    }
+
+    .floating-label.one {
+        right: 0;
+    }
+
+    .floating-label.two {
+        left: 0;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .youtube-card {
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+    .youtube-content {
+        padding: 10px 5px 5px;
+    }
+
+    .creative-panel {
+        padding: 30px;
+    }
+
+    .contact-card {
+        padding: 55px 25px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+    .background-orbit {
+        width: 500px;
+        height: 500px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero-title {
+        font-size: 46px;
+
+        letter-spacing: -2.4px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-meta {
+        gap: 15px;
+    }
+
+    .hero-visual {
+        min-height: 350px;
+    }
+
+    .photo-orbit {
+        width: 280px;
+        height: 280px;
+    }
+
+    .photo-3d-wrap {
+        width: min(270px,80%);
+    }
+
+    .floating-label {
+        padding: 10px 12px;
+    }
+
+    .floating-label.one {
+        top: 10px;
+    }
+
+    .floating-label.two {
+        bottom: 15px;
+    }
+
+    .photo-hint {
+        bottom: -5px;
+    }
+
+    .interests-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .interest-card {
+        min-height: 190px;
+    }
+
+    .education-card {
+        padding: 25px;
+
+        gap: 17px;
+    }
+
+    .education-icon {
+        width: 48px;
+        height: 48px;
+
+        font-size: 20px;
+    }
+
+    .education-content h3 {
+        font-size: 20px;
+    }
+
+    .about-card {
+        padding: 25px;
+    }
+
+    .about-stat-grid {
+        gap: 10px;
+    }
+
+    .stat-box {
+        padding: 15px;
+    }
+
+    .creative-panel h3 {
+        font-size: 24px;
+    }
+
+    .contact-links .btn {
+        width: 100%;
+    }
+
+    .background-grid {
+        background-size: 50px 50px;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+
+        transform: none;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="background">
+<!-- =======================================================
+     BACKGROUND
+======================================================= -->
+
+<div class="background-system" aria-hidden="true">
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+    <div class="background-glow glow-three"></div>
+
+    <div class="light-beam"></div>
+    <div class="light-beam light-beam-two"></div>
+    <div class="light-beam light-beam-three"></div>
+
     <div class="background-grid"></div>
-    <div class="glow one"></div>
-    <div class="glow two"></div>
-    <div class="glow three"></div>
+
+    <div class="background-orbit">
+        <div class="orbit-light"></div>
+        <div class="orbit-light orbit-light-two"></div>
+    </div>
+
+    <div class="particles">
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+    </div>
+
+    <div class="background-depth"></div>
+
 </div>
 
-<canvas id="particles"></canvas>
+<div class="scroll-progress" id="scrollProgress"></div>
 
-<header class="navbar">
-    <a href="#home" class="logo">Oishi<span>.</span></a>
+<!-- =======================================================
+     NAVIGATION
+======================================================= -->
 
-    <nav class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#youtube">YouTube</a>
-        <a href="#education">Education</a>
-        <a href="#interests">Interests</a>
-        <a href="#creative">Creative</a>
-        <a href="#contact">Contact</a>
-    </nav>
+<header class="navbar" id="navbar">
 
-    <div class="nav-actions">
-        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☼</button>
-        <button class="menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
+    <div class="container nav-inner">
+
+        <a href="#home" class="logo">
+
+            <span class="logo-symbol">O</span>
+
+            <span>
+                Oishi
+                <span class="logo-secondary"> Ghosh</span>
+            </span>
+
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#interests">Interests</a>
+            <a href="#youtube">YouTube</a>
+            <a href="#contact">Contact</a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <button
+                class="theme-toggle"
+                id="themeToggle"
+                aria-label="Toggle light and dark mode"
+                title="Toggle theme">
+                ☼
+            </button>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu">
+                ☰
+            </button>
+
+        </div>
+
     </div>
+
 </header>
 
-<!-- HERO -->
+<!-- =======================================================
+     MAIN
+======================================================= -->
+
+<main>
+
+<!-- HERO INTRODUCTION -->
 
 <section class="hero" id="home">
-    <div class="hero-grid">
+
+    <div class="container hero-layout">
+
+        <!-- INTRODUCTION -->
 
         <div class="hero-content reveal">
+
             <div class="hero-eyebrow">
-                PHARMACY STUDENT · ANDHRA UNIVERSITY
+
+                <span class="status-dot"></span>
+
+                PHARMACY • ANDHRA UNIVERSITY
+
             </div>
 
-            <h1>
-                A little<br>
-                <em>about</em> Oishi.
+            <h1 class="hero-title">
+
+                Hello, I'm
+
+                <span class="name">
+                    Oishi Ghosh.
+                </span>
+
             </h1>
 
-            <p class="hero-subtitle">
-                A curious mind with a creative soul.<br>
-                <span class="typing" id="typingText">Pharmacy Student</span>
-            </p>
-
             <p class="hero-description">
-                Exploring science, embracing creativity and discovering
-                the beauty of everyday life. Welcome to my little corner
-                of the internet.
+
+                I'm <strong>Oishi Ghosh</strong>, currently studying
+                <strong>Pharmacy at Andhra University</strong>.
+                I enjoy exploring science, creating videos, dancing,
+                and discovering new experiences.
+
             </p>
 
             <div class="hero-buttons">
+
                 <a href="#about" class="btn btn-primary">
-                    Discover My Story ↗
+
+                    Discover More
+
+                    <span>↗</span>
+
                 </a>
 
-                <a href="#contact" class="btn btn-outline">
-                    Let's Connect
+                <a href="#contact" class="btn btn-secondary">
+
+                    Get in Touch
+
+                    <span>→</span>
+
                 </a>
+
             </div>
 
-            <div class="hero-socials">
-                <a href="https://youtube.com/@oishi_700" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-                <a href="https://www.facebook.com/share/1Fm2Yp4Z8A/" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
-                <a href="tel:+919123362134">Contact ↗</a>
+            <div class="hero-meta">
+
+                <div class="meta-item">
+
+                    <span class="meta-icon">✦</span>
+
+                    <span>Pharmacy Student</span>
+
+                </div>
+
+                <div class="meta-item">
+
+                    <span class="meta-icon">⌖</span>
+
+                    <span>Andhra University</span>
+
+                </div>
+
             </div>
+
         </div>
 
-        <div class="photo-stage reveal delay2" id="photoStage">
+        <!-- 3D PROFILE PHOTO IMMEDIATELY BESIDE INTRO -->
+
+        <div class="hero-visual reveal reveal-delay-2">
 
             <div class="photo-orbit"></div>
 
-            <div class="photo-badge badge-one">✦ Science & Curiosity</div>
-            <div class="photo-badge badge-two">♡ Creative Soul</div>
-            <div class="photo-badge badge-three">✧ Oishi's World</div>
+            <div class="photo-3d-wrap" id="photo3D">
 
-            <div class="photo-card" id="photoCard">
-                <div class="photo-card-inner">
+                <div class="photo-3d-card" id="photoCard">
 
-                    <div class="photo-content">
-                        <img src="Oishi.jpg" alt="Oishi Ghosh">
+                    <!-- FRONT -->
 
-                        <div class="photo-gradient"></div>
+                    <div class="photo-face front">
 
-                        <div class="photo-details">
-                            <div class="mini-label">A PERSONAL PORTRAIT</div>
-                            <h2>Oishi Ghosh</h2>
-                            <p>Pharmacy Student · Andhra University</p>
+                        <img
+                            src="Oishi.jpg"
+                            alt="Oishi Ghosh profile photo"
+                            draggable="false">
+
+                        <div class="photo-card-info">
+
+                            <div>
+
+                                <h3>Oishi Ghosh</h3>
+
+                                <p>Learning • Creating • Growing</p>
+
+                            </div>
+
+                            <span class="photo-card-badge">
+                                PORTFOLIO
+                            </span>
+
                         </div>
+
+                    </div>
+
+                    <!-- BACK -->
+
+                    <div class="photo-face back">
+
+                        <img
+                            src="Oishi.jpg"
+                            alt="Oishi Ghosh profile photo back side"
+                            draggable="false">
+
+                        <div class="photo-card-info">
+
+                            <div>
+
+                                <h3>Oishi Ghosh</h3>
+
+                                <p>Pharmacy • Creativity • Life</p>
+
+                            </div>
+
+                            <span class="photo-card-badge">
+                                360°
+                            </span>
+
+                        </div>
+
                     </div>
 
                 </div>
+
+                <div class="photo-frame-light"></div>
+
             </div>
 
-            <div class="drag-note">DRAG OR MOVE TO ROTATE ✦</div>
+            <div class="floating-label one">
+
+                <div class="floating-icon">✧</div>
+
+                <div>
+
+                    <strong>Curious Mind</strong>
+
+                    <small>Always learning</small>
+
+                </div>
+
+            </div>
+
+            <div class="floating-label two">
+
+                <div class="floating-icon">♡</div>
+
+                <div>
+
+                    <strong>Creative Soul</strong>
+
+                    <small>Expressing myself</small>
+
+                </div>
+
+            </div>
+
+            <div class="photo-hint">
+                Drag the photo to rotate it 360°
+            </div>
+
         </div>
 
     </div>
+
 </section>
 
 <!-- ABOUT -->
 
-<section id="about">
-    <div class="container about-grid">
+<section class="section" id="about">
 
-        <div class="reveal">
-            <div class="section-label">01 / ABOUT ME</div>
-
-            <p class="about-quote">
-                “There is beauty in learning, and magic in creating.”
-            </p>
-        </div>
-
-        <div class="reveal delay1">
-            <h2 class="section-title">
-                Learning the world.<br>
-                Creating my <em>own story.</em>
-            </h2>
-
-            <div class="about-text">
-                <p>
-                    I'm Oishi Ghosh, a second-year Pharmacy student at
-                    Andhra University. My academic journey is helping me
-                    explore pharmaceutical science, understand new ideas
-                    and discover the fascinating world of healthcare.
-                </p>
-
-                <p>
-                    Beyond academics, I enjoy creative activities,
-                    making videos, dancing and exploring new experiences.
-                    I believe life becomes more meaningful when we give
-                    ourselves the freedom to learn and create.
-                </p>
-
-                <p>
-                    This portfolio is a reflection of my journey,
-                    my interests and the little things that make
-                    me who I am.
-                </p>
-            </div>
-
-            <div class="signature">With curiosity, Oishi.</div>
-        </div>
-
-    </div>
-</section>
-
-<!-- YOUTUBE -->
-
-<section class="youtube-section" id="youtube">
     <div class="container">
 
-        <div class="reveal">
-            <div class="section-label">02 / MY CREATIVE WORLD</div>
+        <div class="section-heading reveal">
 
-            <h2 class="section-title">
-                Life through a lens.<br>
-                <em>Stories through videos.</em>
-            </h2>
-
-            <p class="section-desc">
-                A little space for creativity, memories and moments
-                worth sharing.
-            </p>
-        </div>
-
-        <div class="youtube-card reveal delay1">
-
-            <a class="youtube-art"
-               href="https://youtube.com/@oishi_700"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Visit Oishi's YouTube channel">
-
-                <div class="youtube-play">▶</div>
-            </a>
-
-            <div class="youtube-content">
-                <div class="mini-label">MY YOUTUBE CHANNEL</div>
-
-                <h3>Oishi's World</h3>
-
-                <p>
-                    Welcome to my video space. Discover my creative side,
-                    explore my videos and join me in capturing little
-                    moments of life.
-                </p>
-
-                <a href="https://youtube.com/@oishi_700"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn btn-primary">
-                    Explore My Channel ↗
-                </a>
+            <div class="section-label">
+                A LITTLE ABOUT ME
             </div>
 
+            <h2 class="section-title">
+                More than a <span class="italic-word">student.</span>
+            </h2>
+
+            <p class="section-description">
+                A curious person with a love for learning,
+                creativity, and meaningful experiences.
+            </p>
+
         </div>
+
+        <div class="about-grid">
+
+            <article class="about-card reveal">
+
+                <h3>Who I Am</h3>
+
+                <p>
+                    I'm Oishi Ghosh, a Pharmacy student at Andhra University.
+                    I enjoy learning about science and discovering how
+                    knowledge can make a difference in everyday life.
+                    Alongside academics, I love exploring creative interests
+                    and expressing myself through different activities.
+                </p>
+
+                <br>
+
+                <p>
+                    I believe every experience offers something new to learn.
+                    My journey is about growing, staying curious, and
+                    making the most of every opportunity.
+                </p>
+
+            </article>
+
+            <article class="about-card reveal reveal-delay-1">
+
+                <h3>My Journey</h3>
+
+                <p>
+                    University life has given me opportunities to explore
+                    new subjects, meet different people, and discover
+                    more about myself.
+                </p>
+
+                <div class="about-stat-grid">
+
+                    <div class="stat-box">
+                        <strong>Pharmacy</strong>
+                        <span>Academic Journey</span>
+                    </div>
+
+                    <div class="stat-box">
+                        <strong>AU</strong>
+                        <span>Andhra University</span>
+                    </div>
+
+                    <div class="stat-box">
+                        <strong>Creative</strong>
+                        <span>Personal Interests</span>
+                    </div>
+
+                    <div class="stat-box">
+                        <strong>Growing</strong>
+                        <span>Every Day</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
     </div>
+
 </section>
 
 <!-- EDUCATION -->
 
-<section id="education">
+<section class="section" id="education">
+
     <div class="container">
 
-        <div class="reveal">
-            <div class="section-label">03 / MY ACADEMIC JOURNEY</div>
+        <div class="section-heading reveal">
 
-            <h2 class="section-title">
-                Growing through<br>
-                <em>knowledge & discovery.</em>
-            </h2>
-
-            <p class="section-desc">
-                Every step in education is an opportunity to learn,
-                explore and build a better future.
-            </p>
-        </div>
-
-        <div class="education-card reveal delay1">
-            <div class="edu-icon">⚕</div>
-
-            <div class="edu-content">
-                <h3>Andhra University</h3>
-                <p>
-                    Pharmacy · Second Year<br>
-                    Exploring pharmaceutical science, academic knowledge
-                    and the world of healthcare.
-                </p>
+            <div class="section-label">
+                EDUCATION
             </div>
 
-            <div class="edu-badge">Currently Studying</div>
+            <h2 class="section-title">
+                My academic <span class="italic-word">journey.</span>
+            </h2>
+
+            <p class="section-description">
+                Learning, exploring, and building a foundation
+                for the future.
+            </p>
+
         </div>
 
+        <article class="education-card reveal">
+
+            <div class="education-icon">⌘</div>
+
+            <div class="education-content">
+
+                <h3>Andhra University</h3>
+
+                <h4>Pharmacy Student</h4>
+
+                <p>
+                    Pursuing my studies in Pharmacy and developing
+                    knowledge of pharmaceutical sciences, healthcare,
+                    and the science behind medicines.
+                </p>
+
+                <div class="education-tags">
+
+                    <span class="tag">Pharmacy</span>
+                    <span class="tag">Science</span>
+                    <span class="tag">Healthcare</span>
+                    <span class="tag">Andhra University</span>
+
+                </div>
+
+            </div>
+
+        </article>
+
     </div>
+
 </section>
 
 <!-- INTERESTS -->
 
-<section id="interests">
+<section class="section" id="interests">
+
     <div class="container">
 
-        <div class="reveal">
-            <div class="section-label">04 / THINGS I LOVE</div>
+        <div class="section-heading reveal">
+
+            <div class="section-label">
+                WHAT I LOVE
+            </div>
 
             <h2 class="section-title">
-                Different passions.<br>
-                <em>One curious mind.</em>
+                Things that <span class="italic-word">inspire me.</span>
             </h2>
 
-            <p class="section-desc">
-                My interests go beyond textbooks. They help me express
-                myself, discover new perspectives and enjoy life.
+            <p class="section-description">
+                My interests are a reflection of the things
+                that make life enjoyable and meaningful.
             </p>
+
         </div>
 
-        <div class="interest-grid">
+        <div class="interests-grid">
 
-            <div class="interest-card reveal">
-                <div class="interest-icon gold-icon">⚕</div>
-                <h3>Pharmaceutical Science</h3>
+            <article class="interest-card reveal">
+
+                <div class="interest-icon">⚗</div>
+
+                <h3>Science & Learning</h3>
+
                 <p>
-                    Exploring medicines, science and the fascinating
-                    connection between knowledge and human wellbeing.
+                    Exploring scientific ideas, understanding
+                    new concepts, and discovering how things work.
                 </p>
-            </div>
 
-            <div class="interest-card reveal delay1">
-                <div class="interest-icon rose-icon">✧</div>
-                <h3>Creative Activities</h3>
+            </article>
+
+            <article class="interest-card reveal reveal-delay-1">
+
+                <div class="interest-icon">▶</div>
+
+                <h3>Video Creation</h3>
+
                 <p>
-                    Enjoying creativity, experimenting with new ideas
-                    and discovering different ways to express myself.
+                    Enjoying digital content, creative videos,
+                    and expressing ideas through visual storytelling.
                 </p>
-            </div>
 
-            <div class="interest-card reveal delay2">
-                <div class="interest-icon cream-icon">▶</div>
-                <h3>Vlogging & Videos</h3>
+            </article>
+
+            <article class="interest-card reveal reveal-delay-2">
+
+                <div class="interest-icon">♫</div>
+
+                <h3>Music</h3>
+
                 <p>
-                    Capturing moments, creating videos and sharing
-                    little pieces of life through a creative lens.
+                    Listening to music and enjoying the emotions,
+                    creativity, and inspiration it brings.
                 </p>
-            </div>
 
-            <div class="interest-card reveal">
-                <div class="interest-icon rose-icon">♫</div>
+            </article>
+
+            <article class="interest-card reveal">
+
+                <div class="interest-icon">✧</div>
+
                 <h3>Dance</h3>
-                <p>
-                    Enjoying music, movement and the freedom
-                    of expressing emotions through dance.
-                </p>
-            </div>
 
-            <div class="interest-card reveal delay1">
-                <div class="interest-icon gold-icon">✦</div>
-                <h3>Exploring New Things</h3>
                 <p>
-                    Staying curious, trying new experiences and
-                    finding inspiration in everyday life.
+                    Enjoying movement, rhythm, and the freedom
+                    of expressing myself through dance.
                 </p>
-            </div>
 
-            <div class="interest-card reveal delay2">
-                <div class="interest-icon cream-icon">♡</div>
-                <h3>Personal Growth</h3>
+            </article>
+
+            <article class="interest-card reveal reveal-delay-1">
+
+                <div class="interest-icon">⌁</div>
+
+                <h3>Exploration</h3>
+
                 <p>
-                    Learning from experiences, building confidence
-                    and becoming a better version of myself.
+                    Discovering new places, experiences,
+                    ideas, and perspectives.
                 </p>
-            </div>
+
+            </article>
+
+            <article class="interest-card reveal reveal-delay-2">
+
+                <div class="interest-icon">♡</div>
+
+                <h3>Creativity</h3>
+
+                <p>
+                    Finding inspiration in everyday life
+                    and enjoying different ways to create.
+                </p>
+
+            </article>
 
         </div>
+
     </div>
+
 </section>
 
-<!-- CREATIVE SIDE -->
+<!-- YOUTUBE -->
 
-<section id="creative">
+<section class="section" id="youtube">
+
     <div class="container">
 
-        <div class="reveal">
-            <div class="section-label">05 / BEYOND THE CLASSROOM</div>
-        </div>
+        <div class="section-heading reveal">
 
-        <div class="creative-box reveal delay1">
-            <div>
-                <h3>
-                    Science in my mind.<br>
-                    <em>Creativity in my heart.</em>
-                </h3>
-
-                <p>
-                    Life is more than one path. I love balancing my
-                    academic journey with creative activities, videos,
-                    dance and the joy of discovering new things.
-                    Every interest adds a different color to my world.
-                </p>
-
-                <a href="https://youtube.com/@oishi_700"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn btn-primary"
-                   style="margin-top:25px;">
-                    Visit My YouTube ↗
-                </a>
+            <div class="section-label">
+                MY CREATIVE SIDE
             </div>
 
-            <div class="creative-symbol">✧</div>
+            <h2 class="section-title">
+                A little world of <span class="italic-word">videos.</span>
+            </h2>
+
+            <p class="section-description">
+                Discover my YouTube channel and explore
+                the creative side of my journey.
+            </p>
+
+        </div>
+
+        <article class="youtube-card reveal">
+
+            <div class="youtube-image-wrap">
+
+                <img
+                    src="Youtube.png"
+                    alt="Oishi Ghosh YouTube channel"
+                    class="youtube-image">
+
+            </div>
+
+            <div class="youtube-content">
+
+                <div class="youtube-badge">
+
+                    <span>▶</span>
+
+                    YOUTUBE CHANNEL
+
+                </div>
+
+                <h3>Welcome to my creative space.</h3>
+
+                <p>
+                    A place to explore my videos, creative interests,
+                    and the moments I enjoy sharing.
+                    Visit my channel and discover more.
+                </p>
+
+                <a
+                    href="https://youtube.com/@oishi_700"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary">
+
+                    Visit YouTube
+
+                    <span>↗</span>
+
+                </a>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- CREATIVE -->
+
+<section class="section" id="creative">
+
+    <div class="container">
+
+        <div class="creative-panel reveal">
+
+            <div class="section-label">
+                MY PERSONAL SPACE
+            </div>
+
+            <h3>
+                Learning today.
+                <span class="italic-word">Growing every day.</span>
+            </h3>
+
+            <p>
+                My journey is still unfolding.
+                From Pharmacy and science to creativity and personal
+                interests, I enjoy discovering new things and making
+                every experience a part of my growth.
+            </p>
+
+            <a href="#contact" class="btn btn-secondary">
+
+                Let's Connect
+
+                <span>→</span>
+
+            </a>
+
         </div>
 
     </div>
+
 </section>
 
 <!-- CONTACT -->
 
-<section class="contact-section" id="contact">
+<section class="section" id="contact">
+
     <div class="container">
 
-        <div class="contact-box reveal">
-            <div class="section-label">06 / LET'S CONNECT</div>
+        <div class="contact-card reveal">
 
-            <h2 class="section-title">
-                Every connection<br>
-                begins with a <em>hello.</em>
-            </h2>
-
-            <p class="section-desc">
-                Connect with me, explore my videos or reach out
-                through my social profiles.
-            </p>
-
-            <div class="contact-buttons">
-                <a href="https://www.facebook.com/share/1Fm2Yp4Z8A/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn btn-primary">
-                    Facebook ↗
-                </a>
-
-                <a href="https://youtube.com/@oishi_700"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn btn-outline">
-                    YouTube ↗
-                </a>
-
-                <a href="tel:+919123362134"
-                   class="btn btn-outline">
-                    Call Me ☎
-                </a>
+            <div class="section-label">
+                CONTACT
             </div>
 
-            <div class="contact-details">
-                <a href="tel:+919123362134">+91 91233 62134</a>
+            <h2>
+                Let's <em>connect.</em>
+            </h2>
 
-                <a href="https://www.facebook.com/share/1Fm2Yp4Z8A/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Facebook Profile
+            <p>
+                Whether it's a conversation, a creative collaboration,
+                or simply connecting with new people,
+                I'd love to hear from you.
+            </p>
+
+            <div class="contact-links">
+
+                <a
+                    href="https://www.facebook.com/share/1Fm2Yp4Z8A/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary">
+
+                    Facebook
+
+                    <span>↗</span>
+
                 </a>
 
-                <a href="https://youtube.com/@oishi_700"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    YouTube Channel
+                <a
+                    href="https://youtube.com/@oishi_700"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-secondary">
+
+                    YouTube
+
+                    <span>↗</span>
+
                 </a>
+
+                <a
+                    href="tel:+919123362134"
+                    class="btn btn-secondary">
+
+                    Call Me
+
+                    <span>↗</span>
+
+                </a>
+
             </div>
 
         </div>
+
     </div>
+
 </section>
 
-<footer>
-    <div class="footer-logo">Oishi Ghosh.</div>
-    <p>Designed with elegance & creativity ✦</p>
-    <p>© <span id="year"></span> Oishi Ghosh</p>
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="container footer-inner">
+
+        <p>
+            © <span id="currentYear"></span>
+            <span class="footer-name">Oishi Ghosh</span>.
+            All rights reserved.
+        </p>
+
+        <p>
+            Designed with creativity and care.
+        </p>
+
+    </div>
+
 </footer>
 
+<!-- =======================================================
+     JAVASCRIPT
+======================================================= -->
+
 <script>
-/* Theme */
 
-const themeToggle=document.getElementById("themeToggle");
+"use strict";
 
-function setTheme(theme){
-    document.body.classList.toggle("light",theme==="light");
-    themeToggle.textContent=theme==="light"?"☾":"☼";
+/* =========================================================
+   THEME
+   FIRST LOAD DEFAULT = DARK
+========================================================= */
 
-    try{
-        localStorage.setItem("oishi-theme",theme);
-    }catch(e){}
+const themeToggle = document.getElementById("themeToggle");
+
+function setTheme(theme) {
+
+    document.documentElement.setAttribute("data-theme", theme);
+
+    if (theme === "light") {
+
+        themeToggle.textContent = "☾";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            "Switch to dark mode"
+        );
+
+    } else {
+
+        themeToggle.textContent = "☼";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            "Switch to light mode"
+        );
+
+    }
+
+    try {
+
+        localStorage.setItem("oishi-theme", theme);
+
+    } catch (error) {
+
+        // Theme still works when storage is unavailable.
+
+    }
+
 }
 
-let savedTheme="dark";
+/*
+   Dark mode is the default.
+   A manually saved preference can be restored.
+*/
 
-try{
-    savedTheme=localStorage.getItem("oishi-theme")||"dark";
-}catch(e){}
+let initialTheme = "dark";
 
-setTheme(savedTheme);
+try {
 
-themeToggle.addEventListener("click",()=>{
-    setTheme(document.body.classList.contains("light")?"dark":"light");
+    const savedTheme = localStorage.getItem("oishi-theme");
+
+    if (savedTheme === "light" || savedTheme === "dark") {
+        initialTheme = savedTheme;
+    }
+
+} catch (error) {
+
+    initialTheme = "dark";
+
+}
+
+setTheme(initialTheme);
+
+themeToggle.addEventListener("click", function () {
+
+    const currentTheme =
+        document.documentElement.getAttribute("data-theme");
+
+    setTheme(currentTheme === "dark" ? "light" : "dark");
+
 });
 
-/* Mobile Navigation */
+/* =========================================================
+   MOBILE NAVIGATION
+========================================================= */
 
-const menuToggle=document.getElementById("menuToggle");
-const navLinks=document.getElementById("navLinks");
+const menuToggle = document.getElementById("menuToggle");
 
-menuToggle.addEventListener("click",()=>{
-    navLinks.classList.toggle("open");
-    menuToggle.textContent=navLinks.classList.contains("open")?"✕":"☰";
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function () {
+
+    const isOpen = navLinks.classList.toggle("open");
+
+    menuToggle.textContent = isOpen ? "×" : "☰";
+
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+
 });
 
-document.querySelectorAll(".nav-links a").forEach(link=>{
-    link.addEventListener("click",()=>{
+navLinks.querySelectorAll("a").forEach(function (link) {
+
+    link.addEventListener("click", function () {
+
         navLinks.classList.remove("open");
-        menuToggle.textContent="☰";
+
+        menuToggle.textContent = "☰";
+
     });
+
 });
 
-/* Reveal on scroll */
+document.addEventListener("click", function (event) {
 
-const revealElements=document.querySelectorAll(".reveal");
+    const clickedInsideMenu = navLinks.contains(event.target);
 
-if("IntersectionObserver" in window){
-    const observer=new IntersectionObserver(entries=>{
-        entries.forEach(entry=>{
-            if(entry.isIntersecting){
-                entry.target.classList.add("active");
-                observer.unobserve(entry.target);
-            }
-        });
-    },{threshold:.12});
+    const clickedMenuButton = menuToggle.contains(event.target);
 
-    revealElements.forEach(el=>observer.observe(el));
-}else{
-    revealElements.forEach(el=>el.classList.add("active"));
-}
+    if (!clickedInsideMenu && !clickedMenuButton) {
 
-/* Typing Animation */
+        navLinks.classList.remove("open");
 
-const typingText=document.getElementById("typingText");
+        menuToggle.textContent = "☰";
 
-const words=[
-    "Pharmacy Student",
-    "Creative Soul",
-    "Curious Mind",
-    "Video Creator",
-    "Dreamer & Learner"
-];
-
-let wordIndex=0;
-let charIndex=0;
-let deleting=false;
-
-function typeEffect(){
-    const word=words[wordIndex];
-
-    if(!deleting){
-        typingText.textContent=word.substring(0,charIndex+1);
-        charIndex++;
-
-        if(charIndex===word.length){
-            deleting=true;
-            setTimeout(typeEffect,1400);
-            return;
-        }
-    }else{
-        typingText.textContent=word.substring(0,charIndex-1);
-        charIndex--;
-
-        if(charIndex===0){
-            deleting=false;
-            wordIndex=(wordIndex+1)%words.length;
-        }
     }
 
-    setTimeout(typeEffect,deleting?40:80);
-}
-
-typeEffect();
-
-/* 3D Profile Card: mouse and touch drag */
-
-const photoStage=document.getElementById("photoStage");
-const photoCard=document.getElementById("photoCard");
-
-let dragging=false;
-let rotateX=4;
-let rotateY=-10;
-let lastX=0;
-let lastY=0;
-
-function applyRotation(){
-    photoCard.style.transform=
-        `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-}
-
-photoStage.addEventListener("pointerdown",event=>{
-    if(event.target.closest("a,button"))return;
-
-    dragging=true;
-    lastX=event.clientX;
-    lastY=event.clientY;
-
-    photoCard.style.transition="none";
-
-    if(photoStage.setPointerCapture){
-        photoStage.setPointerCapture(event.pointerId);
-    }
 });
 
-photoStage.addEventListener("pointermove",event=>{
-    if(!dragging){
-        if(window.matchMedia("(pointer:fine)").matches){
-            const rect=photoStage.getBoundingClientRect();
+/* =========================================================
+   NAVBAR SCROLL EFFECT
+========================================================= */
 
-            const x=(event.clientX-rect.left)/rect.width-.5;
-            const y=(event.clientY-rect.top)/rect.height-.5;
+const navbar = document.getElementById("navbar");
 
-            photoCard.style.transform=
-                `rotateX(${4-y*12}deg) rotateY(${-10+x*18}deg)`;
+function updateNavbar() {
+
+    if (window.scrollY > 30) {
+
+        navbar.classList.add("scrolled");
+
+    } else {
+
+        navbar.classList.remove("scrolled");
+
+    }
+
+}
+
+window.addEventListener("scroll", updateNavbar, {
+    passive: true
+});
+
+updateNavbar();
+
+/* =========================================================
+   SCROLL PROGRESS
+========================================================= */
+
+const scrollProgress = document.getElementById("scrollProgress");
+
+function updateScrollProgress() {
+
+    const scrollTop = window.scrollY;
+
+    const scrollHeight =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
+
+    const progress =
+        scrollHeight > 0
+        ? (scrollTop / scrollHeight) * 100
+        : 0;
+
+    scrollProgress.style.width = progress + "%";
+
+}
+
+window.addEventListener("scroll", updateScrollProgress, {
+    passive: true
+});
+
+updateScrollProgress();
+
+/* =========================================================
+   REVEAL ANIMATION
+========================================================= */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+    const revealObserver = new IntersectionObserver(
+
+        function (entries, observer) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -30px 0px"
         }
+
+    );
+
+    revealElements.forEach(function (element) {
+
+        revealObserver.observe(element);
+
+    });
+
+} else {
+
+    revealElements.forEach(function (element) {
+
+        element.classList.add("visible");
+
+    });
+
+}
+
+/* =========================================================
+   360 DEGREE 3D PHOTO ROTATION
+   Mouse / Touch / Pointer Drag
+========================================================= */
+
+const photo3D = document.getElementById("photo3D");
+
+const photoCard = document.getElementById("photoCard");
+
+let rotationX = 0;
+let rotationY = 0;
+
+let startX = 0;
+let startY = 0;
+
+let startRotationX = 0;
+let startRotationY = 0;
+
+let dragging = false;
+
+let lastPointerX = 0;
+let lastPointerY = 0;
+
+let velocityX = 0;
+let velocityY = 0;
+
+let animationFrame = null;
+
+const dragSensitivity = 0.65;
+
+function applyPhotoRotation() {
+
+    photoCard.style.transform =
+        "rotateX(" + rotationX + "deg) " +
+        "rotateY(" + rotationY + "deg)";
+
+}
+
+function stopInertia() {
+
+    if (animationFrame !== null) {
+
+        cancelAnimationFrame(animationFrame);
+
+        animationFrame = null;
+
+    }
+
+}
+
+function inertiaRotation() {
+
+    if (dragging) {
+        animationFrame = null;
         return;
     }
 
-    const deltaX=event.clientX-lastX;
-    const deltaY=event.clientY-lastY;
+    rotationY += velocityX;
+    rotationX -= velocityY;
 
-    rotateY+=deltaX*.7;
-    rotateX-=deltaY*.7;
+    velocityX *= 0.94;
+    velocityY *= 0.94;
 
-    rotateX=Math.max(-35,Math.min(35,rotateX));
+    applyPhotoRotation();
 
-    lastX=event.clientX;
-    lastY=event.clientY;
+    if (
+        Math.abs(velocityX) > 0.05 ||
+        Math.abs(velocityY) > 0.05
+    ) {
 
-    applyRotation();
-});
+        animationFrame = requestAnimationFrame(inertiaRotation);
 
-function stopDrag(){
-    if(!dragging)return;
+    } else {
 
-    dragging=false;
-    photoCard.style.transition="transform .5s ease";
+        velocityX = 0;
+        velocityY = 0;
+
+        animationFrame = null;
+
+    }
+
 }
 
-photoStage.addEventListener("pointerup",stopDrag);
-photoStage.addEventListener("pointercancel",stopDrag);
-photoStage.addEventListener("lostpointercapture",stopDrag);
+function startDrag(event) {
 
-photoStage.addEventListener("mouseleave",()=>{
-    if(!dragging){
-        photoCard.style.transition="transform .6s ease";
-        applyRotation();
+    dragging = true;
+
+    stopInertia();
+
+    startX = event.clientX;
+    startY = event.clientY;
+
+    lastPointerX = event.clientX;
+    lastPointerY = event.clientY;
+
+    startRotationX = rotationX;
+    startRotationY = rotationY;
+
+    velocityX = 0;
+    velocityY = 0;
+
+    photo3D.classList.add("dragging");
+
+    if (photo3D.setPointerCapture) {
+
+        try {
+
+            photo3D.setPointerCapture(event.pointerId);
+
+        } catch (error) {
+
+            // Pointer capture is optional.
+
+        }
+
     }
-});
 
-/* Floating particles */
-
-const canvas=document.getElementById("particles");
-const ctx=canvas.getContext("2d");
-
-let particles=[];
-let width=0;
-let height=0;
-let frame=0;
-let animationRunning=false;
-
-function resizeCanvas(){
-    width=canvas.width=window.innerWidth;
-    height=canvas.height=window.innerHeight;
-
-    const count=Math.min(55,Math.floor(width/22));
-
-    particles=[];
-
-    for(let i=0;i<count;i++){
-        particles.push({
-            x:Math.random()*width,
-            y:Math.random()*height,
-            size:Math.random()*1.8+.5,
-            vx:(Math.random()-.5)*.2,
-            vy:(Math.random()-.5)*.2,
-            alpha:Math.random()*.4+.1,
-            color:Math.random()>.5?"blue":"silver"
-        });
-    }
 }
 
-function drawParticles(){
-    if(document.hidden)return;
+function moveDrag(event) {
 
-    ctx.clearRect(0,0,width,height);
+    if (!dragging) {
+        return;
+    }
 
-    particles.forEach(p=>{
-        p.x+=p.vx;
-        p.y+=p.vy;
+    const deltaX = event.clientX - startX;
+    const deltaY = event.clientY - startY;
 
-        if(p.x<0)p.x=width;
-        if(p.x>width)p.x=0;
-        if(p.y<0)p.y=height;
-        if(p.y>height)p.y=0;
+    rotationY =
+        startRotationY + deltaX * dragSensitivity;
 
-        ctx.beginPath();
-        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    rotationX =
+        startRotationX - deltaY * dragSensitivity;
 
-        ctx.fillStyle=p.color==="blue"
-            ?`rgba(145,185,225,${p.alpha})`
-            :`rgba(190,205,220,${p.alpha})`;
+    velocityX =
+        (event.clientX - lastPointerX) * dragSensitivity;
 
-        ctx.fill();
+    velocityY =
+        (event.clientY - lastPointerY) * dragSensitivity;
+
+    lastPointerX = event.clientX;
+    lastPointerY = event.clientY;
+
+    applyPhotoRotation();
+
+}
+
+function endDrag() {
+
+    if (!dragging) {
+        return;
+    }
+
+    dragging = false;
+
+    photo3D.classList.remove("dragging");
+
+    stopInertia();
+
+    animationFrame = requestAnimationFrame(inertiaRotation);
+
+}
+
+photo3D.addEventListener("pointerdown", function (event) {
+
+    if (event.pointerType === "mouse" && event.button !== 0) {
+        return;
+    }
+
+    startDrag(event);
+
+});
+
+photo3D.addEventListener("pointermove", moveDrag);
+
+photo3D.addEventListener("pointerup", endDrag);
+
+photo3D.addEventListener("pointercancel", endDrag);
+
+photo3D.addEventListener("lostpointercapture", endDrag);
+
+/* =========================================================
+   PHOTO ROTATION DOUBLE CLICK RESET
+========================================================= */
+
+photo3D.addEventListener("dblclick", function () {
+
+    stopInertia();
+
+    rotationX = 0;
+    rotationY = 0;
+
+    velocityX = 0;
+    velocityY = 0;
+
+    photoCard.style.transition =
+        "transform 500ms cubic-bezier(.2,.7,.2,1)";
+
+    applyPhotoRotation();
+
+    setTimeout(function () {
+
+        photoCard.style.transition = "";
+
+    }, 520);
+
+});
+
+/* =========================================================
+   TAP FLASH EFFECT
+========================================================= */
+
+let lastTapTime = 0;
+
+function createTapFlash(x, y) {
+
+    const now = Date.now();
+
+    if (now - lastTapTime < 45) {
+        return;
+    }
+
+    lastTapTime = now;
+
+    const flash = document.createElement("div");
+
+    flash.className = "tap-flash";
+
+    flash.style.left = x + "px";
+
+    flash.style.top = y + "px";
+
+    document.body.appendChild(flash);
+
+    flash.addEventListener("animationend", function () {
+
+        flash.remove();
+
     });
 
-    frame=requestAnimationFrame(drawParticles);
-    animationRunning=true;
 }
 
-resizeCanvas();
-drawParticles();
+document.addEventListener("pointerdown", function (event) {
 
-window.addEventListener("resize",resizeCanvas);
-
-document.addEventListener("visibilitychange",()=>{
-    if(document.hidden){
-        cancelAnimationFrame(frame);
-        animationRunning=false;
-    }else if(!animationRunning){
-        drawParticles();
+    if (event.pointerType === "mouse" && event.button !== 0) {
+        return;
     }
+
+    createTapFlash(event.clientX, event.clientY);
+
+}, {
+    passive: true
 });
 
-/* Footer Year */
+/* =========================================================
+   CURRENT YEAR
+========================================================= */
 
-document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+
+/* =========================================================
+   PAUSE BACKGROUND WHEN PAGE IS HIDDEN
+========================================================= */
+
+const backgroundSystem =
+    document.querySelector(".background-system");
+
+document.addEventListener("visibilitychange", function () {
+
+    if (document.hidden) {
+
+        backgroundSystem.style.visibility = "hidden";
+
+    } else {
+
+        backgroundSystem.style.visibility = "visible";
+
+    }
+
+});
+
+/* =========================================================
+   IMAGE FALLBACK
+========================================================= */
+
+const profileImages =
+    document.querySelectorAll(".photo-face img");
+
+profileImages.forEach(function (image) {
+
+    image.addEventListener("error", function () {
+
+        image.style.display = "none";
+
+        image.parentElement.style.background =
+            "linear-gradient(135deg,#173d67,#0c1424)";
+
+    });
+
+});
+
+const youtubeImage =
+    document.querySelector(".youtube-image");
+
+youtubeImage.addEventListener("error", function () {
+
+    youtubeImage.style.display = "none";
+
+    youtubeImage.parentElement.style.background =
+        "linear-gradient(135deg,#173d67,#0c1424)";
+
+});
+
+/* =========================================================
+   END
+========================================================= */
+
 </script>
 
 </body>
 </html>
-
