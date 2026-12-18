@@ -1,91 +1,41 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d18">
-
-<title>Oishi Ghosh | Personal Portfolio</title>
-
-<meta name="description" content="Oishi Ghosh, Pharmacy student at Andhra University. Personal portfolio, education, interests and creative work.">
+<meta name="theme-color" content="#080d16">
+<title>Oishi Ghosh | Portfolio</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-
-/* =========================================================
-   OISHI GHOSH PORTFOLIO
-   PREMIUM BLUE / ASH / SILVER
-   STABLE DYNAMIC BACKGROUND
-========================================================= */
-
 :root {
-    --bg: #070b14;
-    --bg2: #0b1321;
-
-    --surface: rgba(15, 25, 42, 0.82);
-    --surface-solid: #101b2e;
-    --surface-soft: rgba(255,255,255,0.035);
-
-    --text: #edf5ff;
-    --text-secondary: #a9bbd1;
-    --text-muted: #7588a1;
-
-    --blue: #56b9ff;
-    --blue-light: #9ad7ff;
-    --blue-dark: #176fc4;
-
-    --silver: #c8d9ed;
-    --ash: #8195ad;
-
-    --border: rgba(160,195,230,0.14);
-    --border-blue: rgba(85,185,255,0.35);
-
-    --glow: rgba(40,145,255,0.18);
-    --glow-silver: rgba(190,215,245,0.10);
-
-    --shadow: 0 25px 75px rgba(0,0,0,0.38);
-
-    --radius-xl: 28px;
-    --radius-lg: 20px;
-    --radius-md: 14px;
-
-    --transition: 260ms ease;
+    --bg: #080d16;
+    --bg-soft: #0d1522;
+    --card: rgba(17, 27, 43, 0.78);
+    --card-border: rgba(160, 190, 225, 0.13);
+    --text: #edf4ff;
+    --muted: #9aaec5;
+    --blue: #64b8ff;
+    --blue2: #317dca;
+    --silver: #dce8f5;
+    --shadow: rgba(0, 0, 0, 0.35);
 }
 
-[data-theme="light"] {
-    --bg: #edf3fa;
-    --bg2: #e4edf7;
-
-    --surface: rgba(255,255,255,0.84);
-    --surface-solid: #ffffff;
-    --surface-soft: rgba(25,70,120,0.035);
-
-    --text: #102039;
-    --text-secondary: #465c77;
-    --text-muted: #71839b;
-
-    --blue: #197ed1;
-    --blue-light: #4aa8ee;
-    --blue-dark: #155da5;
-
-    --silver: #526c88;
-    --ash: #778ba4;
-
-    --border: rgba(35,75,120,0.13);
-    --border-blue: rgba(30,130,220,0.30);
-
-    --glow: rgba(35,145,255,0.12);
-    --glow-silver: rgba(120,150,185,0.12);
-
-    --shadow: 0 25px 75px rgba(40,70,110,0.12);
+body.light {
+    --bg: #eaf0f7;
+    --bg-soft: #f4f7fb;
+    --card: rgba(255, 255, 255, 0.82);
+    --card-border: rgba(60, 100, 150, 0.17);
+    --text: #132235;
+    --muted: #586b80;
+    --blue: #1678cb;
+    --blue2: #5a9fe0;
+    --silver: #233e5a;
+    --shadow: rgba(25, 55, 90, 0.12);
 }
-
-/* RESET */
 
 * {
     margin: 0;
@@ -95,3451 +45,1393 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-padding-top: 85px;
 }
 
 body {
-    min-height: 100vh;
-    overflow-x: hidden;
-
-    font-family: "DM Sans", sans-serif;
-
     background: var(--bg);
     color: var(--text);
-
-    transition:
-        background-color 300ms ease,
-        color 300ms ease;
+    font-family: "DM Sans", sans-serif;
+    overflow-x: hidden;
+    transition: background 0.35s, color 0.35s;
 }
 
-button,
 a {
-    font: inherit;
-    -webkit-tap-highlight-color: transparent;
+    text-decoration: none;
+    color: inherit;
 }
 
 button {
-    border: none;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-img {
-    display: block;
-    max-width: 100%;
+    font: inherit;
 }
 
 ::selection {
-    background: rgba(85,185,255,0.35);
-    color: white;
+    background: var(--blue);
+    color: #07111e;
 }
 
-/* =========================================================
-   PREMIUM DYNAMIC BACKGROUND
-========================================================= */
+/* BACKGROUND EFFECT */
 
-.background-system {
+.background-effects {
     position: fixed;
     inset: 0;
-    z-index: -10;
-
     overflow: hidden;
     pointer-events: none;
-    isolation: isolate;
-
+    z-index: -5;
     background:
-        radial-gradient(
-            ellipse at 50% 0%,
-            rgba(25,75,130,0.16),
-            transparent 55%
-        ),
-        var(--bg);
+        radial-gradient(ellipse at 15% 15%, rgba(35, 104, 170, 0.14), transparent 45%),
+        radial-gradient(ellipse at 85% 75%, rgba(75, 145, 215, 0.12), transparent 40%);
 }
 
-/* Deep atmospheric glow */
-
-.background-glow {
+.glow {
     position: absolute;
-    width: 700px;
-    height: 700px;
+    width: 430px;
+    height: 430px;
     border-radius: 50%;
-
     filter: blur(100px);
-    opacity: 0.48;
-
-    will-change: transform;
+    opacity: 0.18;
+    animation: glowMove 18s ease-in-out infinite alternate;
 }
 
-.glow-one {
-    top: -300px;
-    left: -250px;
-
-    background: radial-gradient(
-        circle,
-        rgba(25,120,255,0.30),
-        transparent 70%
-    );
-
-    animation: glow-one-move 32s ease-in-out infinite alternate;
+.glow.one {
+    background: #168cff;
+    top: -150px;
+    left: -130px;
 }
 
-.glow-two {
-    top: 20%;
-    right: -350px;
-
-    background: radial-gradient(
-        circle,
-        rgba(110,175,245,0.18),
-        transparent 70%
-    );
-
-    animation: glow-two-move 38s ease-in-out infinite alternate;
+.glow.two {
+    background: #5a9edc;
+    bottom: -180px;
+    right: -100px;
+    animation-delay: -7s;
 }
 
-.glow-three {
-    bottom: -400px;
-    left: 15%;
-
-    background: radial-gradient(
-        circle,
-        rgba(20,85,210,0.25),
-        transparent 70%
-    );
-
-    animation: glow-three-move 35s ease-in-out infinite alternate;
-}
-
-@keyframes glow-one-move {
-    from { transform: translate3d(0,0,0); }
-    to { transform: translate3d(250px,220px,0); }
-}
-
-@keyframes glow-two-move {
-    from { transform: translate3d(0,0,0); }
-    to { transform: translate3d(-220px,180px,0); }
-}
-
-@keyframes glow-three-move {
-    from { transform: translate3d(0,0,0); }
-    to { transform: translate3d(180px,-180px,0); }
-}
-
-/* Moving luminous lines */
-
-.light-beam {
-    position: absolute;
-    width: 1px;
-    height: 80vh;
-
-    top: -10%;
-    left: 20%;
-
-    transform: rotate(25deg);
-
-    background: linear-gradient(
-        to bottom,
-        transparent,
-        rgba(85,185,255,0.0),
-        rgba(85,185,255,0.15),
-        rgba(190,220,255,0.30),
-        rgba(85,185,255,0.04),
-        transparent
-    );
-
-    box-shadow: 0 0 20px rgba(85,185,255,0.06);
-
-    animation: beam-drift 25s ease-in-out infinite alternate;
-}
-
-.light-beam-two {
-    left: 72%;
-    height: 95vh;
-    opacity: 0.65;
-
-    animation-delay: 4s;
-    animation-duration: 32s;
-}
-
-.light-beam-three {
-    left: 48%;
-    height: 60vh;
-    opacity: 0.35;
-
-    animation-delay: 8s;
-    animation-duration: 28s;
-}
-
-@keyframes beam-drift {
-    from {
-        transform: rotate(25deg) translate3d(-30px,0,0);
-        opacity: 0.25;
-    }
-
-    to {
-        transform: rotate(25deg) translate3d(60px,0,0);
-        opacity: 0.75;
-    }
-}
-
-/* Animated technical grid */
-
-.background-grid {
-    position: absolute;
-    width: 200%;
-    height: 200%;
-    inset: -50%;
-
-    background-image:
-        linear-gradient(
-            rgba(100,165,225,0.065) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(100,165,225,0.065) 1px,
-            transparent 1px
-        );
-
-    background-size: 70px 70px;
-
-    transform: perspective(900px) rotateX(56deg);
-
-    transform-origin: center center;
-
-    mask-image: linear-gradient(
-        to bottom,
-        transparent,
-        black 25%,
-        black 75%,
-        transparent
-    );
-
-    animation: grid-moving 45s linear infinite;
-}
-
-@keyframes grid-moving {
-    from {
-        transform: perspective(900px) rotateX(56deg)
-                   translate3d(0,0,0);
-    }
-
-    to {
-        transform: perspective(900px) rotateX(56deg)
-                   translate3d(0,70px,0);
-    }
-}
-
-/* Large graphic orbit */
-
-.background-orbit {
-    position: absolute;
-
-    width: 750px;
-    height: 750px;
-
+.glow.three {
+    width: 250px;
+    height: 250px;
+    background: #a4d9ff;
+    top: 45%;
     left: 50%;
-    top: 8%;
-
-    transform: translateX(-50%);
-
-    border-radius: 50%;
-    border: 1px solid rgba(110,185,250,0.09);
+    opacity: 0.08;
+    animation-delay: -11s;
 }
 
-.background-orbit::before {
-    content: "";
-    position: absolute;
-    inset: 65px;
-
-    border-radius: 50%;
-    border: 1px solid rgba(160,205,245,0.075);
+@keyframes glowMove {
+    from { transform: translate3d(-20px, -15px, 0) scale(1); }
+    to { transform: translate3d(70px, 45px, 0) scale(1.18); }
 }
 
-.background-orbit::after {
-    content: "";
-    position: absolute;
-    inset: 145px;
-
-    border-radius: 50%;
-    border: 1px dashed rgba(85,185,255,0.10);
-}
-
-/* Orbiting lights */
-
-.orbit-light {
-    position: absolute;
-
-    width: 8px;
-    height: 8px;
-
-    border-radius: 50%;
-
-    top: 50%;
-    left: 50%;
-
-    background: #88d5ff;
-
-    box-shadow:
-        0 0 10px #55b9ff,
-        0 0 25px #55b9ff,
-        0 0 50px rgba(85,185,255,0.45);
-
-    animation: orbit-light-one 28s linear infinite;
-}
-
-.orbit-light-two {
-    width: 5px;
-    height: 5px;
-
-    background: #d3e8ff;
-
-    animation: orbit-light-two 35s linear infinite;
-}
-
-@keyframes orbit-light-one {
-    from {
-        transform: rotate(0deg) translateX(375px);
-    }
-
-    to {
-        transform: rotate(360deg) translateX(375px);
-    }
-}
-
-@keyframes orbit-light-two {
-    from {
-        transform: rotate(180deg) translateX(285px);
-    }
-
-    to {
-        transform: rotate(540deg) translateX(285px);
-    }
-}
-
-/* Light particles */
-
-.particles {
+.light-lines {
     position: absolute;
     inset: 0;
+    opacity: 0.17;
+    background:
+        linear-gradient(115deg, transparent 20%, rgba(90, 170, 255, 0.15) 20.2%, transparent 20.6%),
+        linear-gradient(65deg, transparent 65%, rgba(180, 220, 255, 0.13) 65.2%, transparent 65.5%);
+    background-size: 360px 360px;
+    animation: lineShift 30s linear infinite;
 }
 
-.particle {
-    position: absolute;
+@keyframes lineShift {
+    from { background-position: 0 0; }
+    to { background-position: 360px 360px; }
+}
 
+.orbit {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border: 1px solid rgba(110, 190, 255, 0.08);
+    border-radius: 50%;
+    top: 20%;
+    left: 60%;
+    transform: translate(-50%, -50%) rotate(-25deg);
+    animation: orbitPulse 9s ease-in-out infinite alternate;
+}
+
+.orbit::before,
+.orbit::after {
+    content: "";
+    position: absolute;
+    inset: 55px;
+    border: 1px solid rgba(110, 190, 255, 0.07);
+    border-radius: 50%;
+}
+
+.orbit::after {
+    inset: 120px;
+}
+
+@keyframes orbitPulse {
+    from { opacity: 0.35; transform: translate(-50%, -50%) rotate(-25deg) scale(0.96); }
+    to { opacity: 0.9; transform: translate(-50%, -50%) rotate(5deg) scale(1.04); }
+}
+
+.spark {
+    position: absolute;
     width: 3px;
     height: 3px;
-
     border-radius: 50%;
-
-    background: #8acfff;
-
-    box-shadow:
-        0 0 8px rgba(85,185,255,0.8),
-        0 0 20px rgba(85,185,255,0.35);
-
-    animation: particle-blink 4s ease-in-out infinite alternate;
+    background: #9bd4ff;
+    box-shadow: 0 0 12px 3px rgba(95, 185, 255, 0.5);
+    animation: blink 3s ease-in-out infinite;
 }
 
-.particle:nth-child(1)  { top: 10%; left: 14%; }
-.particle:nth-child(2)  { top: 25%; left: 85%; animation-delay: 1s; }
-.particle:nth-child(3)  { top: 42%; left: 22%; animation-delay: 2s; }
-.particle:nth-child(4)  { top: 65%; left: 70%; animation-delay: 0.7s; }
-.particle:nth-child(5)  { top: 78%; left: 28%; animation-delay: 1.5s; }
-.particle:nth-child(6)  { top: 18%; left: 60%; animation-delay: 2.7s; }
-.particle:nth-child(7)  { top: 53%; left: 90%; animation-delay: 1.2s; }
-.particle:nth-child(8)  { top: 88%; left: 78%; animation-delay: 2.4s; }
-.particle:nth-child(9)  { top: 34%; left: 48%; animation-delay: 0.4s; }
-.particle:nth-child(10) { top: 72%; left: 10%; animation-delay: 3s; }
-.particle:nth-child(11) { top: 6%; left: 75%; animation-delay: 1.7s; }
-.particle:nth-child(12) { top: 92%; left: 45%; animation-delay: 2.2s; }
+.spark:nth-child(2) { top: 20%; left: 25%; animation-delay: -1s; }
+.spark:nth-child(3) { top: 65%; left: 75%; animation-delay: -2s; }
+.spark:nth-child(4) { top: 40%; left: 85%; animation-delay: -0.5s; }
+.spark:nth-child(5) { top: 80%; left: 35%; animation-delay: -1.7s; }
+.spark:nth-child(6) { top: 15%; left: 65%; animation-delay: -2.3s; }
 
-@keyframes particle-blink {
-    from {
-        opacity: 0.18;
-        transform: scale(0.7);
-    }
-
-    to {
-        opacity: 0.9;
-        transform: scale(1.5);
-    }
+@keyframes blink {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.4); }
 }
 
-/* Background depth */
+/* TAP LIGHT */
 
-.background-depth {
-    position: absolute;
-    inset: 0;
-
-    background:
-        radial-gradient(
-            ellipse at center,
-            transparent 30%,
-            rgba(0,0,0,0.12) 100%
-        );
+.tap-light {
+    position: fixed;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    background: radial-gradient(circle, rgba(150, 205, 255, 0.22), rgba(110, 180, 255, 0.06) 45%, transparent 72%);
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0;
 }
 
-/* =========================================================
-   GENERAL LAYOUT
-========================================================= */
-
-.container {
-    width: min(1120px, calc(100% - 44px));
-    margin: 0 auto;
+.tap-light.show {
+    animation: tapFlash 0.42s ease-out forwards;
 }
 
-.section {
-    position: relative;
-    padding: 105px 0;
+@keyframes tapFlash {
+    0% { opacity: 0.7; transform: translate(-50%, -50%) scale(0.5); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.3); }
 }
 
-.section-heading {
-    margin-bottom: 45px;
-}
-
-.section-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 11px;
-
-    color: var(--blue);
-
-    font-size: 11px;
-    font-weight: 700;
-
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-
-    margin-bottom: 18px;
-}
-
-.section-label::before {
-    content: "";
-
-    width: 25px;
-    height: 1px;
-
-    background: var(--blue);
-
-    box-shadow: 0 0 8px var(--blue);
-}
-
-.section-title {
-    font-family: "Space Grotesk", sans-serif;
-
-    font-size: clamp(32px, 5vw, 55px);
-    font-weight: 600;
-
-    line-height: 1.12;
-    letter-spacing: -1.6px;
-}
-
-.section-title .italic-word {
-    font-family: "Playfair Display", serif;
-    font-style: italic;
-    font-weight: 500;
-    color: var(--blue-light);
-}
-
-.section-description {
-    max-width: 620px;
-
-    margin-top: 18px;
-
-    color: var(--text-secondary);
-
-    font-size: 14px;
-    line-height: 1.9;
-}
-
-/* =========================================================
-   NAVBAR
-========================================================= */
+/* NAVIGATION */
 
 .navbar {
     position: fixed;
     top: 0;
     left: 0;
-
-    width: 100%;
-
-    z-index: 100;
-
-    border-bottom: 1px solid transparent;
-
-    transition:
-        background 250ms ease,
-        border-color 250ms ease;
-}
-
-.navbar.scrolled {
-    background: rgba(7,11,20,0.84);
-
-    border-color: var(--border);
-
+    right: 0;
+    z-index: 1000;
+    padding: 16px 5%;
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
+    background: rgba(8, 13, 22, 0.68);
+    border-bottom: 1px solid rgba(150, 190, 230, 0.1);
 }
 
-[data-theme="light"] .navbar.scrolled {
-    background: rgba(237,243,250,0.88);
+body.light .navbar {
+    background: rgba(238, 244, 251, 0.78);
 }
 
 .nav-inner {
-    height: 78px;
-
+    max-width: 1150px;
+    margin: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 20px;
 }
 
 .logo {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-
     font-family: "Space Grotesk", sans-serif;
-    font-size: 19px;
     font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: -1px;
 }
 
-.logo-symbol {
-    width: 35px;
-    height: 35px;
-
-    display: grid;
-    place-items: center;
-
-    border-radius: 11px;
-
-    color: white;
-
-    background: linear-gradient(
-        135deg,
-        #167bd2,
-        #8bd2ff
-    );
-
-    box-shadow: 0 0 22px rgba(45,151,255,0.25);
-}
-
-.logo-secondary {
-    color: var(--text-secondary);
-    font-weight: 500;
+.logo span {
+    color: var(--blue);
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 26px;
+    gap: 24px;
 }
 
 .nav-links a {
-    font-size: 13px;
-    font-weight: 600;
-
-    color: var(--text-secondary);
-
-    transition: color 250ms ease;
+    color: var(--muted);
+    font-size: 0.88rem;
+    transition: color 0.25s;
 }
 
 .nav-links a:hover {
-    color: var(--blue-light);
+    color: var(--blue);
 }
 
-.nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.theme-toggle,
-.menu-toggle {
-    width: 42px;
-    height: 42px;
-
-    display: grid;
-    place-items: center;
-
-    cursor: pointer;
-
-    border-radius: 13px;
-
+.theme-btn {
+    border: 1px solid var(--card-border);
     color: var(--text);
-
-    border: 1px solid var(--border);
-    background: var(--surface-soft);
-
-    transition:
-        transform 250ms ease,
-        border-color 250ms ease,
-        background 250ms ease;
+    background: var(--card);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.25s;
 }
 
-.theme-toggle:hover {
-    transform: translateY(-2px);
-
-    border-color: var(--border-blue);
-    background: var(--glow);
+.theme-btn:hover {
+    border-color: var(--blue);
+    transform: rotate(12deg);
 }
 
-.menu-toggle {
+.menu-btn {
     display: none;
-    font-size: 20px;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--text);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    cursor: pointer;
 }
 
-/* =========================================================
-   BUTTONS
-========================================================= */
+/* COMMON */
+
+.container {
+    width: min(1100px, 90%);
+    margin: auto;
+}
+
+section {
+    padding: 95px 0;
+    position: relative;
+}
+
+.section-heading {
+    margin-bottom: 38px;
+}
+
+.section-heading small {
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.section-heading h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-top: 10px;
+    letter-spacing: -1.5px;
+}
+
+.section-heading h2 em {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    color: var(--blue);
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 12px;
+    max-width: 600px;
+    line-height: 1.8;
+}
+
+.glass-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    box-shadow: 0 15px 45px var(--shadow);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.glass-card:hover {
+    border-color: rgba(100, 184, 255, 0.35);
+    box-shadow: 0 18px 50px var(--shadow), 0 0 25px rgba(60, 150, 230, 0.06);
+}
 
 .btn {
-    position: relative;
-
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-
-    padding: 14px 23px;
-
-    border-radius: 13px;
-
-    font-size: 13px;
-    font-weight: 700;
-
-    overflow: hidden;
+    padding: 13px 22px;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--text);
     cursor: pointer;
-
-    transition:
-        transform 220ms ease,
-        box-shadow 220ms ease,
-        background 220ms ease,
-        border-color 220ms ease;
+    transition: transform 0.22s, background 0.22s, border-color 0.22s;
+    font-weight: 600;
 }
 
 .btn:hover {
     transform: translateY(-3px);
+    border-color: var(--blue);
+}
+
+.btn.primary {
+    background: linear-gradient(135deg, #287fc4, #5cb8ff);
+    color: #071321;
+    border: none;
+    box-shadow: 0 8px 25px rgba(45, 140, 220, 0.2);
 }
 
 .btn:active {
     transform: scale(0.97);
 }
 
-.btn-primary {
-    color: #06111e;
-
-    background: linear-gradient(
-        135deg,
-        #56b9ff,
-        #c2e3ff
-    );
-
-    box-shadow:
-        0 8px 26px rgba(45,151,255,0.19),
-        inset 0 1px 0 rgba(255,255,255,0.45);
-}
-
-.btn-primary:hover {
-    box-shadow:
-        0 12px 35px rgba(45,151,255,0.32),
-        inset 0 1px 0 rgba(255,255,255,0.45);
-}
-
-.btn-secondary {
-    color: var(--text);
-
-    background: var(--surface-soft);
-
-    border: 1px solid var(--border);
-}
-
-.btn-secondary:hover {
-    background: var(--glow);
-    border-color: var(--border-blue);
-}
-
-/* =========================================================
-   TAP FLASH
-========================================================= */
-
-.tap-flash {
-    position: fixed;
-    z-index: 9999;
-
-    width: 38px;
-    height: 38px;
-
-    border-radius: 50%;
-
-    pointer-events: none;
-
-    background: radial-gradient(
-        circle,
-        rgba(150,220,255,0.70),
-        rgba(85,185,255,0.28) 40%,
-        rgba(85,185,255,0.04) 70%,
-        transparent
-    );
-
-    filter: blur(2px);
-
-    transform: translate(-50%,-50%) scale(0.3);
-
-    animation: tap-flash 400ms ease-out forwards;
-}
-
-@keyframes tap-flash {
-    0% {
-        opacity: 0;
-        transform: translate(-50%,-50%) scale(0.3);
-    }
-
-    35% {
-        opacity: 1;
-        transform: translate(-50%,-50%) scale(1);
-    }
-
-    100% {
-        opacity: 0;
-        transform: translate(-50%,-50%) scale(1.4);
-    }
-}
-
-/* =========================================================
-   HERO / INTRODUCTION
-========================================================= */
+/* HERO */
 
 .hero {
     min-height: 100vh;
-
     padding-top: 125px;
     padding-bottom: 70px;
-
     display: flex;
     align-items: center;
-
-    position: relative;
 }
 
-.hero-layout {
-    display: grid;
-
-    grid-template-columns: 1.05fr 0.95fr;
-
-    gap: 45px;
-
-    align-items: center;
+.hero-inner {
+    max-width: 1100px;
+    width: 90%;
+    margin: auto;
 }
 
 .hero-content {
-    position: relative;
-    z-index: 2;
+    max-width: 800px;
 }
 
-.hero-eyebrow {
+.hero-tag {
     display: inline-flex;
     align-items: center;
-    gap: 11px;
-
+    gap: 10px;
+    border: 1px solid var(--card-border);
+    background: var(--card);
     padding: 9px 15px;
-
-    border-radius: 30px;
-
-    font-size: 11px;
-    font-weight: 700;
-
-    letter-spacing: 1.7px;
-
-    color: var(--blue-light);
-
-    border: 1px solid var(--border-blue);
-
-    background: rgba(45,151,255,0.08);
-
-    margin-bottom: 27px;
+    border-radius: 50px;
+    color: var(--muted);
+    font-size: 0.84rem;
+    margin-bottom: 25px;
 }
 
 .status-dot {
     width: 7px;
     height: 7px;
-
     border-radius: 50%;
-
-    background: #62c8ff;
-
-    box-shadow: 0 0 10px #62c8ff;
-
-    animation: status-pulse 2.5s ease-in-out infinite;
+    background: #6bdba0;
+    box-shadow: 0 0 12px #6bdba0;
 }
 
-@keyframes status-pulse {
-    0%,100% { opacity: 0.45; }
-    50% { opacity: 1; }
-}
-
-.hero-title {
+.hero h1 {
     font-family: "Space Grotesk", sans-serif;
-
-    font-size: clamp(46px, 7vw, 78px);
-
+    font-size: clamp(3rem, 8vw, 6.4rem);
+    line-height: 1.03;
+    letter-spacing: -4px;
     font-weight: 700;
-
-    line-height: 1.04;
-
-    letter-spacing: -3.6px;
-
-    margin-bottom: 23px;
 }
 
-.hero-title .name {
-    display: block;
-
-    background: linear-gradient(
-        100deg,
-        #edf5ff 0%,
-        #a7d8ff 30%,
-        #55b9ff 60%,
-        #d5e8fb 90%
-    );
-
-    background-size: 200% auto;
-
+.hero h1 .gradient-text {
+    background: linear-gradient(110deg, #dceeff, #66baff 45%, #a4d4ff);
     -webkit-background-clip: text;
     background-clip: text;
-
-    color: transparent;
-
-    animation: text-shimmer 9s ease-in-out infinite alternate;
-}
-
-[data-theme="light"] .hero-title .name {
-    background-image: linear-gradient(
-        100deg,
-        #102039,
-        #197ed1,
-        #526c88
-    );
-
-    -webkit-background-clip: text;
-    background-clip: text;
-
     color: transparent;
 }
 
-@keyframes text-shimmer {
-    from { background-position: 0% center; }
-    to { background-position: 100% center; }
-}
-
-.hero-title .italic-intro {
-    font-family: "Playfair Display", serif;
-
-    font-style: italic;
-    font-weight: 500;
-
-    color: var(--blue-light);
+body.light .hero h1 .gradient-text {
+    background: linear-gradient(110deg, #1a3654, #1678cb 60%, #4b91d0);
+    -webkit-background-clip: text;
+    background-clip: text;
 }
 
 .hero-description {
-    max-width: 560px;
-
-    font-size: 15px;
-    line-height: 1.95;
-
-    color: var(--text-secondary);
-
-    margin-bottom: 32px;
+    margin-top: 24px;
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 1.08rem;
+    line-height: 1.9;
 }
 
-.hero-description strong {
+.hero-description em {
     color: var(--text);
-    font-weight: 600;
+    font-family: Georgia, serif;
 }
 
-.hero-buttons {
+.hero-actions {
     display: flex;
+    gap: 13px;
     flex-wrap: wrap;
-    gap: 14px;
+    margin-top: 30px;
 }
 
-.hero-meta {
+/* 3D PROFILE PHOTO */
+
+.profile-area {
+    margin-top: 45px;
     display: flex;
     align-items: center;
+    gap: 25px;
     flex-wrap: wrap;
-
-    gap: 23px;
-
-    margin-top: 42px;
+    perspective: 1100px;
 }
 
-.meta-item {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-
-    color: var(--text-muted);
-
-    font-size: 12px;
-}
-
-.meta-icon {
-    color: var(--blue);
-    font-size: 16px;
-}
-
-/* =========================================================
-   3D PROFILE PHOTO
-========================================================= */
-
-.hero-visual {
+.profile-3d {
+    width: 190px;
+    height: 230px;
     position: relative;
-
-    min-height: 480px;
-
-    display: grid;
-    place-items: center;
-
-    perspective: 1300px;
-
-    z-index: 2;
-}
-
-/* Rotating graphic behind the photo */
-
-.photo-orbit {
-    position: absolute;
-
-    width: 400px;
-    height: 400px;
-
-    border-radius: 50%;
-
-    border: 1px solid rgba(85,185,255,0.16);
-
-    animation: photo-orbit-rotate 45s linear infinite;
-}
-
-.photo-orbit::before {
-    content: "";
-
-    position: absolute;
-    inset: 35px;
-
-    border-radius: 50%;
-
-    border: 1px dashed rgba(160,205,245,0.16);
-}
-
-.photo-orbit::after {
-    content: "";
-
-    position: absolute;
-    inset: 90px;
-
-    border-radius: 50%;
-
-    border: 1px solid rgba(85,185,255,0.11);
-}
-
-@keyframes photo-orbit-rotate {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
-/* Photo card frame */
-
-.photo-3d-wrap {
-    position: relative;
-
-    width: min(330px, 85%);
-
-    aspect-ratio: 4 / 5;
-
-    perspective: 1200px;
-
+    flex: 0 0 auto;
+    transform-style: preserve-3d;
     cursor: grab;
-
     touch-action: pan-y;
-
-    z-index: 3;
+    user-select: none;
+    -webkit-user-select: none;
+    will-change: transform;
+    transition: filter 0.25s;
+    filter: drop-shadow(0 20px 30px rgba(45, 140, 220, 0.18));
 }
 
-.photo-3d-wrap:active {
+.profile-3d:active {
     cursor: grabbing;
 }
 
-.photo-3d-card {
-    position: absolute;
-    inset: 0;
-
-    transform-style: preserve-3d;
-
-    will-change: transform;
-
-    border-radius: 26px;
-
-    transition:
-        box-shadow 300ms ease;
-
-    box-shadow:
-        0 35px 90px rgba(0,0,0,0.38),
-        0 0 45px rgba(45,151,255,0.15);
+.profile-3d:hover {
+    filter: drop-shadow(0 25px 38px rgba(45, 140, 220, 0.3));
 }
 
-.photo-3d-wrap:hover .photo-3d-card {
-    box-shadow:
-        0 40px 95px rgba(0,0,0,0.42),
-        0 0 65px rgba(45,151,255,0.22);
-}
-
-/* Front and back surfaces */
-
-.photo-face {
+.profile-face {
     position: absolute;
     inset: 0;
-
+    border-radius: 24px;
     overflow: hidden;
-
-    border-radius: 26px;
-
+    border: 1px solid rgba(145, 205, 255, 0.45);
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-
-    border: 1px solid rgba(160,205,245,0.30);
-
-    background: linear-gradient(
-        145deg,
-        #17304d,
-        #0b1424
-    );
+    background: #132338;
 }
 
-.photo-face.front {
-    transform: rotateY(0deg) translateZ(1px);
+.profile-face.front {
+    transform: translateZ(5px);
 }
 
-.photo-face.back {
-    transform: rotateY(180deg) translateZ(1px);
+.profile-face.back {
+    transform: rotateY(180deg) translateZ(5px);
 }
 
-.photo-face img {
+.profile-face img {
     width: 100%;
     height: 100%;
-
     object-fit: cover;
-    object-position: center;
-
+    display: block;
     pointer-events: none;
-    user-select: none;
+    -webkit-user-drag: none;
 }
 
-.photo-face::after {
-    content: "";
-
+.profile-edge {
     position: absolute;
-    inset: 0;
-
-    background: linear-gradient(
-        to top,
-        rgba(5,12,24,0.65),
-        transparent 38%
-    );
-
+    inset: 4px;
+    border-radius: 22px;
+    border: 1px solid rgba(120, 190, 255, 0.22);
+    transform: translateZ(-5px);
     pointer-events: none;
 }
 
-.photo-card-info {
-    position: absolute;
-
-    left: 20px;
-    right: 20px;
-    bottom: 20px;
-
-    z-index: 3;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-
-    color: white;
-
-    transform: translateZ(25px);
+.profile-info {
+    max-width: 350px;
 }
 
-.photo-card-info h3 {
+.profile-info h3 {
     font-family: "Space Grotesk", sans-serif;
-
-    font-size: 19px;
-    font-weight: 700;
+    font-size: 1.5rem;
 }
 
-.photo-card-info p {
-    margin-top: 5px;
-
-    color: rgba(230,240,255,0.78);
-
-    font-size: 11px;
+.profile-info p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-top: 9px;
 }
 
-.photo-card-badge {
-    padding: 7px 10px;
-
-    border-radius: 20px;
-
-    font-size: 10px;
-    font-weight: 700;
-
-    background: rgba(85,185,255,0.15);
-
-    border: 1px solid rgba(120,200,255,0.35);
-
-    backdrop-filter: blur(10px);
-}
-
-/* Photo frame lighting */
-
-.photo-frame-light {
-    position: absolute;
-    inset: -1px;
-
-    border-radius: 27px;
-
-    pointer-events: none;
-
-    background: linear-gradient(
-        135deg,
-        rgba(130,210,255,0.38),
-        transparent 25%,
-        transparent 65%,
-        rgba(150,200,255,0.20)
-    );
-
+.rotate-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 0.78rem;
+    color: var(--blue);
     opacity: 0.8;
 }
 
-/* Floating labels */
-
-.floating-label {
-    position: absolute;
-    z-index: 5;
-
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    padding: 13px 16px;
-
-    border-radius: 15px;
-
-    background: var(--surface-solid);
-
-    border: 1px solid var(--border-blue);
-
-    box-shadow: var(--shadow);
-
-    animation: floating-label 6s ease-in-out infinite;
-}
-
-.floating-label.one {
-    top: 35px;
-    right: -5px;
-}
-
-.floating-label.two {
-    bottom: 35px;
-    left: -5px;
-
-    animation-delay: 1.5s;
-}
-
-@keyframes floating-label {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-7px); }
-}
-
-.floating-icon {
-    width: 36px;
-    height: 36px;
-
-    display: grid;
-    place-items: center;
-
-    border-radius: 11px;
-
-    color: var(--blue-light);
-
-    background: rgba(45,151,255,0.12);
-
-    border: 1px solid rgba(85,185,255,0.16);
-}
-
-.floating-label strong {
-    display: block;
-    font-size: 12px;
-}
-
-.floating-label small {
-    display: block;
-
-    margin-top: 4px;
-
-    font-size: 10px;
-    color: var(--text-muted);
-}
-
-.photo-hint {
-    position: absolute;
-
-    bottom: 0;
-
-    font-size: 11px;
-
-    color: var(--text-muted);
-
-    letter-spacing: 0.5px;
-}
-
-/* =========================================================
-   ABOUT
-========================================================= */
+/* ABOUT */
 
 .about-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.2fr 0.8fr;
     gap: 25px;
 }
 
 .about-card {
-    padding: 34px;
-
-    border-radius: var(--radius-xl);
-
-    border: 1px solid var(--border);
-
-    background: var(--surface);
-
-    backdrop-filter: blur(12px);
-
-    transition:
-        border-color 260ms ease,
-        transform 260ms ease,
-        box-shadow 260ms ease;
-}
-
-.about-card:hover {
-    border-color: var(--border-blue);
-
-    transform: translateY(-4px);
-
-    box-shadow: 0 20px 55px var(--glow);
+    padding: 30px;
 }
 
 .about-card h3 {
     font-family: "Space Grotesk", sans-serif;
-
-    font-size: 23px;
-
-    margin-bottom: 18px;
+    font-size: 1.35rem;
+    margin-bottom: 17px;
 }
 
 .about-card p {
-    color: var(--text-secondary);
-
-    font-size: 14px;
+    color: var(--muted);
     line-height: 1.9;
 }
 
-.about-highlight {
-    color: var(--blue-light);
-    font-weight: 600;
-}
-
-.about-stat-grid {
+.about-facts {
     display: grid;
-    grid-template-columns: repeat(2,1fr);
-
     gap: 15px;
-
-    margin-top: 28px;
 }
 
-.stat-box {
-    padding: 19px;
-
+.fact {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
     border-radius: 15px;
-
-    border: 1px solid var(--border);
-
-    background: var(--surface-soft);
+    background: rgba(100, 180, 255, 0.05);
+    border: 1px solid var(--card-border);
 }
 
-.stat-box strong {
+.fact-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: rgba(90, 175, 255, 0.12);
+    color: var(--blue);
+    font-size: 1.2rem;
+}
+
+.fact small {
+    color: var(--muted);
     display: block;
-
-    font-family: "Space Grotesk", sans-serif;
-
-    font-size: 24px;
-
-    color: var(--blue-light);
+    margin-bottom: 3px;
 }
 
-.stat-box span {
-    display: block;
-
-    margin-top: 7px;
-
-    font-size: 11px;
-    color: var(--text-muted);
+.fact strong {
+    font-size: 0.95rem;
 }
 
-/* =========================================================
-   EDUCATION
-========================================================= */
+/* EDUCATION */
 
 .education-card {
-    position: relative;
-
+    padding: 30px;
     display: flex;
-    gap: 25px;
-
-    padding: 34px;
-
-    border-radius: var(--radius-xl);
-
-    border: 1px solid var(--border);
-
-    background: var(--surface);
-
-    overflow: hidden;
-
-    transition:
-        border-color 260ms ease,
-        transform 260ms ease,
-        box-shadow 260ms ease;
-}
-
-.education-card:hover {
-    border-color: var(--border-blue);
-
-    transform: translateY(-4px);
-
-    box-shadow: 0 20px 55px var(--glow);
-}
-
-.education-card::before {
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    width: 3px;
-    height: 100%;
-
-    background: linear-gradient(
-        to bottom,
-        var(--blue),
-        transparent
-    );
+    gap: 22px;
+    align-items: flex-start;
 }
 
 .education-icon {
-    flex-shrink: 0;
-
-    width: 60px;
-    height: 60px;
-
+    min-width: 55px;
+    height: 55px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(45, 125, 200, 0.25), rgba(100, 185, 255, 0.12));
     display: grid;
     place-items: center;
-
-    border-radius: 17px;
-
-    font-size: 24px;
-
-    color: var(--blue-light);
-
-    border: 1px solid var(--border-blue);
-
-    background: rgba(45,151,255,0.10);
+    color: var(--blue);
+    font-size: 1.4rem;
 }
 
-.education-content h3 {
+.education-card h3 {
     font-family: "Space Grotesk", sans-serif;
-
-    font-size: 24px;
-
-    margin-bottom: 11px;
+    font-size: 1.25rem;
 }
 
-.education-content h4 {
-    font-size: 15px;
-
-    color: var(--blue-light);
-
-    font-weight: 600;
-
-    margin-bottom: 11px;
-}
-
-.education-content p {
-    color: var(--text-secondary);
-
-    font-size: 13px;
+.education-card p {
+    color: var(--muted);
     line-height: 1.8;
+    margin-top: 8px;
 }
 
-.education-tags {
-    display: flex;
-    flex-wrap: wrap;
-
-    gap: 9px;
-
-    margin-top: 20px;
+.education-label {
+    display: inline-block;
+    color: var(--blue);
+    font-size: 0.78rem;
+    margin-top: 12px;
+    padding: 6px 11px;
+    border-radius: 50px;
+    background: rgba(80, 160, 240, 0.1);
 }
 
-.tag {
-    padding: 8px 12px;
-
-    border-radius: 9px;
-
-    font-size: 11px;
-    font-weight: 600;
-
-    color: var(--text-secondary);
-
-    background: var(--surface-soft);
-
-    border: 1px solid var(--border);
-}
-
-/* =========================================================
-   INTERESTS
-========================================================= */
-
-.interests-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-
-    gap: 20px;
-}
-
-.interest-card {
-    position: relative;
-
-    padding: 29px;
-
-    min-height: 215px;
-
-    border-radius: var(--radius-lg);
-
-    border: 1px solid var(--border);
-
-    background: var(--surface);
-
-    overflow: hidden;
-
-    transition:
-        transform 280ms ease,
-        border-color 280ms ease,
-        box-shadow 280ms ease;
-}
-
-.interest-card:hover {
-    transform: translateY(-6px);
-
-    border-color: var(--border-blue);
-
-    box-shadow: 0 20px 50px var(--glow);
-}
-
-.interest-card::after {
-    content: "";
-
-    position: absolute;
-
-    width: 120px;
-    height: 120px;
-
-    right: -50px;
-    bottom: -50px;
-
-    border-radius: 50%;
-
-    background: var(--glow);
-
-    filter: blur(30px);
-
-    opacity: 0.5;
-}
-
-.interest-icon {
-    width: 48px;
-    height: 48px;
-
-    display: grid;
-    place-items: center;
-
-    border-radius: 15px;
-
-    margin-bottom: 23px;
-
-    font-size: 22px;
-
-    color: var(--blue-light);
-
-    border: 1px solid var(--border-blue);
-
-    background: rgba(45,151,255,0.09);
-}
-
-.interest-card h3 {
-    font-family: "Space Grotesk", sans-serif;
-
-    font-size: 19px;
-
-    margin-bottom: 11px;
-}
-
-.interest-card p {
-    font-size: 13px;
-
-    line-height: 1.8;
-
-    color: var(--text-secondary);
-}
-
-/* =========================================================
-   YOUTUBE
-========================================================= */
+/* YOUTUBE */
 
 .youtube-card {
     display: grid;
-
-    grid-template-columns: 0.95fr 1.05fr;
-
-    gap: 35px;
-
-    align-items: center;
-
-    padding: 27px;
-
-    border-radius: var(--radius-xl);
-
-    border: 1px solid var(--border);
-
-    background: var(--surface);
-
-    transition:
-        border-color 260ms ease,
-        box-shadow 260ms ease;
-}
-
-.youtube-card:hover {
-    border-color: var(--border-blue);
-
-    box-shadow: 0 20px 60px var(--glow);
-}
-
-.youtube-image-wrap {
-    position: relative;
-
+    grid-template-columns: 1fr 1fr;
     overflow: hidden;
-
-    border-radius: 19px;
-
-    aspect-ratio: 16 / 10;
-
-    background: var(--surface-solid);
 }
 
 .youtube-image {
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-
-    transition: transform 650ms ease;
+    min-height: 280px;
+    background: var(--bg-soft);
+    overflow: hidden;
 }
 
-.youtube-card:hover .youtube-image {
+.youtube-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s;
+}
+
+.youtube-card:hover .youtube-image img {
     transform: scale(1.04);
 }
 
 .youtube-content {
-    padding: 15px;
-}
-
-.youtube-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-
-    padding: 8px 12px;
-
-    border-radius: 20px;
-
-    font-size: 11px;
-    font-weight: 700;
-
-    color: #ff7777;
-
-    background: rgba(255,60,60,0.08);
-
-    border: 1px solid rgba(255,80,80,0.17);
-
-    margin-bottom: 19px;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .youtube-content h3 {
     font-family: "Space Grotesk", sans-serif;
-
-    font-size: clamp(24px,4vw,35px);
-
-    line-height: 1.2;
-
-    margin-bottom: 17px;
+    font-size: 1.6rem;
+    margin-bottom: 15px;
 }
 
 .youtube-content p {
-    color: var(--text-secondary);
-
-    line-height: 1.9;
-
-    font-size: 14px;
-
-    margin-bottom: 24px;
-}
-
-/* =========================================================
-   CREATIVE SECTION
-========================================================= */
-
-.creative-panel {
-    position: relative;
-
-    padding: 45px;
-
-    border-radius: var(--radius-xl);
-
-    border: 1px solid var(--border-blue);
-
-    background:
-        radial-gradient(
-            ellipse at 100% 0%,
-            rgba(45,151,255,0.13),
-            transparent 50%
-        ),
-        var(--surface);
-
-    overflow: hidden;
-}
-
-.creative-panel::before {
-    content: "";
-
-    position: absolute;
-
-    width: 250px;
-    height: 250px;
-
-    right: -120px;
-    top: -120px;
-
-    border: 1px solid rgba(85,185,255,0.15);
-
-    border-radius: 50%;
-
-    box-shadow:
-        0 0 0 35px rgba(85,185,255,0.025),
-        0 0 0 70px rgba(85,185,255,0.02);
-}
-
-.creative-panel h3 {
-    font-family: "Space Grotesk", sans-serif;
-
-    font-size: 29px;
-
-    margin-bottom: 17px;
-}
-
-.creative-panel p {
-    max-width: 690px;
-
-    color: var(--text-secondary);
-
-    font-size: 14px;
-    line-height: 1.9;
-
+    color: var(--muted);
+    line-height: 1.8;
     margin-bottom: 25px;
 }
 
-/* =========================================================
-   CONTACT
-========================================================= */
+.youtube-content .btn {
+    align-self: flex-start;
+}
+
+/* INTERESTS */
+
+.interest-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.interest-card {
+    padding: 25px;
+}
+
+.interest-icon {
+    font-size: 1.6rem;
+    color: var(--blue);
+    margin-bottom: 17px;
+}
+
+.interest-card h3 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.interest-card p {
+    color: var(--muted);
+    line-height: 1.75;
+    font-size: 0.92rem;
+}
+
+/* CREATIVE */
+
+.creative-card {
+    padding: 35px;
+    position: relative;
+    overflow: hidden;
+}
+
+.creative-card::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: -70px;
+    top: -70px;
+    border-radius: 50%;
+    background: rgba(75, 160, 245, 0.12);
+    filter: blur(30px);
+    pointer-events: none;
+}
+
+.creative-card h3 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.creative-card p {
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 700px;
+}
+
+/* CONTACT */
 
 .contact-card {
-    position: relative;
-
+    padding: 40px;
     text-align: center;
-
-    padding: 70px 35px;
-
-    border-radius: 30px;
-
-    border: 1px solid var(--border-blue);
-
-    background:
-        radial-gradient(
-            ellipse at 50% 0%,
-            rgba(45,151,255,0.15),
-            transparent 60%
-        ),
-        var(--surface);
-
+    position: relative;
     overflow: hidden;
 }
 
 .contact-card h2 {
     font-family: "Space Grotesk", sans-serif;
-
-    font-size: clamp(34px,5vw,54px);
-
-    letter-spacing: -1.7px;
-
-    margin-bottom: 20px;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    letter-spacing: -1.5px;
 }
 
 .contact-card h2 em {
-    font-family: "Playfair Display", serif;
-
-    font-style: italic;
-
-    color: var(--blue-light);
+    color: var(--blue);
+    font-family: Georgia, serif;
+    font-weight: 400;
 }
 
 .contact-card p {
-    max-width: 580px;
-
-    margin: 0 auto 30px;
-
-    color: var(--text-secondary);
-
-    line-height: 1.9;
-
-    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 550px;
+    margin: 17px auto 27px;
 }
 
 .contact-links {
     display: flex;
-
     justify-content: center;
-
+    gap: 12px;
     flex-wrap: wrap;
-
-    gap: 13px;
 }
 
-/* =========================================================
-   FOOTER
-========================================================= */
+/* FOOTER */
 
-.footer {
-    padding: 35px 0;
-
-    border-top: 1px solid var(--border);
+footer {
+    padding: 30px 5%;
+    border-top: 1px solid var(--card-border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
 }
 
-.footer-inner {
-    display: flex;
-
-    justify-content: space-between;
-    align-items: center;
-
-    gap: 20px;
+footer span {
+    color: var(--blue);
 }
 
-.footer p {
-    color: var(--text-muted);
-
-    font-size: 12px;
-}
-
-.footer-name {
-    color: var(--blue-light);
-    font-weight: 700;
-}
-
-/* =========================================================
-   SCROLL REVEAL
-========================================================= */
+/* REVEAL */
 
 .reveal {
     opacity: 0;
-
-    transform: translateY(22px);
-
-    transition:
-        opacity 650ms ease,
-        transform 650ms cubic-bezier(.2,.7,.2,1);
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
 .reveal.visible {
     opacity: 1;
-
     transform: translateY(0);
 }
 
-.reveal-delay-1 {
-    transition-delay: 100ms;
-}
+/* RESPONSIVE */
 
-.reveal-delay-2 {
-    transition-delay: 180ms;
-}
-
-.reveal-delay-3 {
-    transition-delay: 260ms;
-}
-
-/* =========================================================
-   SCROLL PROGRESS
-========================================================= */
-
-.scroll-progress {
-    position: fixed;
-
-    top: 0;
-    left: 0;
-
-    z-index: 200;
-
-    height: 2px;
-
-    width: 0%;
-
-    background: linear-gradient(
-        90deg,
-        #1675d0,
-        #56b9ff,
-        #d4e8ff
-    );
-
-    box-shadow: 0 0 12px rgba(85,185,255,0.5);
-}
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
-@media (max-width: 1000px) {
-
-    .hero-layout {
-        gap: 25px;
-    }
-
-    .hero-title {
-        letter-spacing: -2.7px;
-    }
-
-    .photo-orbit {
-        width: 340px;
-        height: 340px;
-    }
-
-    .interests-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-}
-
-@media (max-width: 760px) {
-
-    .container {
-        width: min(100% - 32px, 600px);
-    }
-
-    .section {
-        padding: 80px 0;
-    }
-
-    .nav-inner {
-        height: 70px;
-    }
-
-    .menu-toggle {
-        display: grid;
-        place-items: center;
-    }
-
+@media (max-width: 800px) {
     .nav-links {
-        position: absolute;
-
-        top: 78px;
-        left: 16px;
-        right: 16px;
-
-        display: flex;
-
-        flex-direction: column;
-
-        align-items: stretch;
-
-        gap: 0;
-
-        padding: 10px;
-
-        border-radius: 18px;
-
-        background: var(--surface-solid);
-
-        border: 1px solid var(--border);
-
-        box-shadow: var(--shadow);
-
-        opacity: 0;
-        visibility: hidden;
-
-        transform: translateY(-8px);
-
-        transition:
-            opacity 220ms ease,
-            visibility 220ms ease,
-            transform 220ms ease;
-    }
-
-    .nav-links.open {
-        opacity: 1;
-        visibility: visible;
-
-        transform: translateY(0);
+        gap: 14px;
     }
 
     .nav-links a {
-        padding: 15px;
-
-        border-radius: 11px;
-    }
-
-    .nav-links a:hover {
-        background: var(--surface-soft);
-    }
-
-    .hero {
-        min-height: auto;
-
-        padding-top: 125px;
-        padding-bottom: 65px;
-    }
-
-    /* Intro first, profile photo directly after */
-
-    .hero-layout {
-        display: flex;
-
-        flex-direction: column;
-
-        align-items: stretch;
-
-        gap: 45px;
-    }
-
-    .hero-content {
-        order: 1;
-
-        text-align: center;
-    }
-
-    .hero-visual {
-        order: 2;
-
-        min-height: 400px;
-    }
-
-    .hero-description {
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .hero-buttons {
-        justify-content: center;
-    }
-
-    .hero-meta {
-        justify-content: center;
-    }
-
-    .photo-3d-wrap {
-        width: min(300px,80%);
-    }
-
-    .floating-label.one {
-        right: 0;
-    }
-
-    .floating-label.two {
-        left: 0;
+        font-size: 0.78rem;
     }
 
     .about-grid {
         grid-template-columns: 1fr;
     }
 
+    .interest-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
     .youtube-card {
         grid-template-columns: 1fr;
-
-        gap: 20px;
     }
 
-    .youtube-content {
-        padding: 10px 5px 5px;
+    .youtube-image,
+    .youtube-image img {
+        min-height: 220px;
+        max-height: 300px;
     }
 
-    .creative-panel {
-        padding: 30px;
-    }
-
-    .contact-card {
-        padding: 55px 25px;
-    }
-
-    .footer-inner {
-        flex-direction: column;
-
-        text-align: center;
-    }
-
-    .background-orbit {
-        width: 500px;
-        height: 500px;
+    .hero h1 {
+        letter-spacing: -2.5px;
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
+    .navbar {
+        padding: 12px 5%;
+    }
 
-    .hero-title {
-        font-size: 46px;
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 5%;
+        right: 5%;
+        padding: 20px;
+        border: 1px solid var(--card-border);
+        background: var(--bg-soft);
+        border-radius: 17px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        box-shadow: 0 15px 40px var(--shadow);
+    }
 
-        letter-spacing: -2.4px;
+    .nav-links.open {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    section {
+        padding: 70px 0;
+    }
+
+    .hero {
+        padding-top: 115px;
+        min-height: auto;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.8rem, 12vw, 4rem);
+        letter-spacing: -2px;
     }
 
     .hero-description {
-        font-size: 14px;
+        font-size: 0.98rem;
     }
 
-    .hero-buttons .btn {
-        width: 100%;
+    .profile-area {
+        gap: 20px;
+        margin-top: 35px;
     }
 
-    .hero-meta {
-        gap: 15px;
+    .about-card,
+    .education-card {
+        padding: 23px;
     }
 
-    .hero-visual {
-        min-height: 350px;
-    }
-
-    .photo-orbit {
-        width: 280px;
-        height: 280px;
-    }
-
-    .photo-3d-wrap {
-        width: min(270px,80%);
-    }
-
-    .floating-label {
-        padding: 10px 12px;
-    }
-
-    .floating-label.one {
-        top: 10px;
-    }
-
-    .floating-label.two {
-        bottom: 15px;
-    }
-
-    .photo-hint {
-        bottom: -5px;
-    }
-
-    .interests-grid {
+    .interest-grid {
         grid-template-columns: 1fr;
     }
 
-    .interest-card {
-        min-height: 190px;
-    }
-
-    .education-card {
-        padding: 25px;
-
-        gap: 17px;
-    }
-
-    .education-icon {
-        width: 48px;
-        height: 48px;
-
-        font-size: 20px;
-    }
-
-    .education-content h3 {
-        font-size: 20px;
-    }
-
-    .about-card {
+    .youtube-content {
         padding: 25px;
     }
 
-    .about-stat-grid {
-        gap: 10px;
+    .creative-card,
+    .contact-card {
+        padding: 27px;
     }
 
-    .stat-box {
-        padding: 15px;
-    }
-
-    .creative-panel h3 {
-        font-size: 24px;
+    .contact-links {
+        flex-direction: column;
+        align-items: stretch;
     }
 
     .contact-links .btn {
         width: 100%;
     }
-
-    .background-grid {
-        background-size: 50px 50px;
-    }
 }
 
-/* =========================================================
-   REDUCED MOTION
-========================================================= */
-
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
         animation-duration: 0.01ms !important;
-
         animation-iteration-count: 1 !important;
-
-        transition-duration: 0.01ms !important;
-
         scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 
     .reveal {
         opacity: 1;
-
         transform: none;
     }
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- =======================================================
-     BACKGROUND
-======================================================= -->
-
-<div class="background-system" aria-hidden="true">
-
-    <div class="background-glow glow-one"></div>
-    <div class="background-glow glow-two"></div>
-    <div class="background-glow glow-three"></div>
-
-    <div class="light-beam"></div>
-    <div class="light-beam light-beam-two"></div>
-    <div class="light-beam light-beam-three"></div>
-
-    <div class="background-grid"></div>
-
-    <div class="background-orbit">
-        <div class="orbit-light"></div>
-        <div class="orbit-light orbit-light-two"></div>
-    </div>
-
-    <div class="particles">
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-    </div>
-
-    <div class="background-depth"></div>
-
+<div class="background-effects">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+    <div class="glow three"></div>
+    <div class="light-lines"></div>
+    <div class="orbit"></div>
+    <div class="spark"></div>
+    <div class="spark"></div>
+    <div class="spark"></div>
+    <div class="spark"></div>
+    <div class="spark"></div>
 </div>
 
-<div class="scroll-progress" id="scrollProgress"></div>
+<div class="tap-light" id="tapLight"></div>
 
-<!-- =======================================================
-     NAVIGATION
-======================================================= -->
-
-<header class="navbar" id="navbar">
-
-    <div class="container nav-inner">
-
-        <a href="#home" class="logo">
-
-            <span class="logo-symbol">O</span>
-
-            <span>
-                Oishi
-                <span class="logo-secondary"> Ghosh</span>
-            </span>
-
-        </a>
+<header class="navbar">
+    <div class="nav-inner">
+        <a href="#home" class="logo">Oishi<span>.</span></a>
 
         <nav class="nav-links" id="navLinks">
-
-            <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#education">Education</a>
-            <a href="#interests">Interests</a>
             <a href="#youtube">YouTube</a>
+            <a href="#interests">Interests</a>
+            <a href="#creative">Creative</a>
             <a href="#contact">Contact</a>
-
         </nav>
 
         <div class="nav-actions">
-
-            <button
-                class="theme-toggle"
-                id="themeToggle"
-                aria-label="Toggle light and dark mode"
-                title="Toggle theme">
-                ☼
-            </button>
-
-            <button
-                class="menu-toggle"
-                id="menuToggle"
-                aria-label="Open navigation menu">
-                ☰
-            </button>
-
+            <button class="theme-btn" id="themeToggle" aria-label="Toggle light and dark theme">☼</button>
+            <button class="menu-btn" id="menuToggle" aria-label="Open navigation menu">☰</button>
         </div>
-
     </div>
-
 </header>
-
-<!-- =======================================================
-     MAIN
-======================================================= -->
 
 <main>
 
-<!-- HERO INTRODUCTION -->
-
 <section class="hero" id="home">
-
-    <div class="container hero-layout">
-
-        <!-- INTRODUCTION -->
-
+    <div class="hero-inner">
         <div class="hero-content reveal">
-
-            <div class="hero-eyebrow">
-
+            <div class="hero-tag">
                 <span class="status-dot"></span>
-
-                PHARMACY • ANDHRA UNIVERSITY
-
+                Pharmacy Student · Andhra University
             </div>
 
-            <h1 class="hero-title">
-
-                Hello, I'm
-
-                <span class="name">
-                    Oishi Ghosh.
-                </span>
-
+            <h1>
+                Hello, I'm<br>
+                <span class="gradient-text">Oishi Ghosh.</span>
             </h1>
 
             <p class="hero-description">
-
-                I'm <strong>Oishi Ghosh</strong>, currently studying
-                <strong>Pharmacy at Andhra University</strong>.
-                I enjoy exploring science, creating videos, dancing,
-                and discovering new experiences.
-
+                A pharmacy student with a curious mind, creative interests,
+                and a passion for learning. Exploring science, creativity,
+                and the little things that make life <em>beautiful.</em>
             </p>
 
-            <div class="hero-buttons">
-
-                <a href="#about" class="btn btn-primary">
-
-                    Discover More
-
-                    <span>↗</span>
-
-                </a>
-
-                <a href="#contact" class="btn btn-secondary">
-
-                    Get in Touch
-
-                    <span>→</span>
-
-                </a>
-
+            <div class="hero-actions">
+                <a href="#about" class="btn primary">Explore My Portfolio ↗</a>
+                <a href="#contact" class="btn">Get In Touch</a>
             </div>
 
-            <div class="hero-meta">
+            <div class="profile-area">
 
-                <div class="meta-item">
-
-                    <span class="meta-icon">✦</span>
-
-                    <span>Pharmacy Student</span>
-
-                </div>
-
-                <div class="meta-item">
-
-                    <span class="meta-icon">⌖</span>
-
-                    <span>Andhra University</span>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- 3D PROFILE PHOTO IMMEDIATELY BESIDE INTRO -->
-
-        <div class="hero-visual reveal reveal-delay-2">
-
-            <div class="photo-orbit"></div>
-
-            <div class="photo-3d-wrap" id="photo3D">
-
-                <div class="photo-3d-card" id="photoCard">
-
-                    <!-- FRONT -->
-
-                    <div class="photo-face front">
-
-                        <img
-                            src="Oishi.jpg"
-                            alt="Oishi Ghosh profile photo"
-                            draggable="false">
-
-                        <div class="photo-card-info">
-
-                            <div>
-
-                                <h3>Oishi Ghosh</h3>
-
-                                <p>Learning • Creating • Growing</p>
-
-                            </div>
-
-                            <span class="photo-card-badge">
-                                PORTFOLIO
-                            </span>
-
-                        </div>
-
+                <div class="profile-3d" id="profile3d" aria-label="Drag to rotate profile picture">
+                    <div class="profile-face front">
+                        <img src="Oishi.jpg" alt="Oishi Ghosh profile picture" draggable="false">
                     </div>
 
-                    <!-- BACK -->
-
-                    <div class="photo-face back">
-
-                        <img
-                            src="Oishi.jpg"
-                            alt="Oishi Ghosh profile photo back side"
-                            draggable="false">
-
-                        <div class="photo-card-info">
-
-                            <div>
-
-                                <h3>Oishi Ghosh</h3>
-
-                                <p>Pharmacy • Creativity • Life</p>
-
-                            </div>
-
-                            <span class="photo-card-badge">
-                                360°
-                            </span>
-
-                        </div>
-
+                    <div class="profile-face back">
+                        <img src="Oishi.jpg" alt="Oishi Ghosh profile picture" draggable="false">
                     </div>
 
+                    <div class="profile-edge"></div>
                 </div>
 
-                <div class="photo-frame-light"></div>
-
-            </div>
-
-            <div class="floating-label one">
-
-                <div class="floating-icon">✧</div>
-
-                <div>
-
-                    <strong>Curious Mind</strong>
-
-                    <small>Always learning</small>
-
+                <div class="profile-info">
+                    <h3>Oishi Ghosh</h3>
+                    <p>
+                        Pharmacy Student at Andhra University.
+                        Learning, creating, and discovering something new every day.
+                    </p>
+                    <div class="rotate-hint">⟳ Drag left or right to rotate in 3D</div>
                 </div>
-
             </div>
-
-            <div class="floating-label two">
-
-                <div class="floating-icon">♡</div>
-
-                <div>
-
-                    <strong>Creative Soul</strong>
-
-                    <small>Expressing myself</small>
-
-                </div>
-
-            </div>
-
-            <div class="photo-hint">
-                Drag the photo to rotate it 360°
-            </div>
-
         </div>
-
     </div>
-
 </section>
 
-<!-- ABOUT -->
-
-<section class="section" id="about">
-
+<section id="about">
     <div class="container">
-
         <div class="section-heading reveal">
-
-            <div class="section-label">
-                A LITTLE ABOUT ME
-            </div>
-
-            <h2 class="section-title">
-                More than a <span class="italic-word">student.</span>
-            </h2>
-
-            <p class="section-description">
-                A curious person with a love for learning,
-                creativity, and meaningful experiences.
-            </p>
-
+            <small>Get To Know Me</small>
+            <h2>About <em>Me</em></h2>
+            <p>A little introduction to who I am and what I enjoy.</p>
         </div>
 
         <div class="about-grid">
-
-            <article class="about-card reveal">
-
-                <h3>Who I Am</h3>
-
+            <div class="glass-card about-card reveal">
+                <h3>A curious mind, always learning.</h3>
                 <p>
                     I'm Oishi Ghosh, a Pharmacy student at Andhra University.
-                    I enjoy learning about science and discovering how
-                    knowledge can make a difference in everyday life.
-                    Alongside academics, I love exploring creative interests
-                    and expressing myself through different activities.
+                    I enjoy learning new things, exploring different interests,
+                    and finding creative ways to express myself.
+                    <br><br>
+                    My journey is about growing through education, creativity,
+                    experiences, and the people I meet along the way.
                 </p>
+            </div>
 
-                <br>
-
-                <p>
-                    I believe every experience offers something new to learn.
-                    My journey is about growing, staying curious, and
-                    making the most of every opportunity.
-                </p>
-
-            </article>
-
-            <article class="about-card reveal reveal-delay-1">
-
-                <h3>My Journey</h3>
-
-                <p>
-                    University life has given me opportunities to explore
-                    new subjects, meet different people, and discover
-                    more about myself.
-                </p>
-
-                <div class="about-stat-grid">
-
-                    <div class="stat-box">
+            <div class="about-facts reveal">
+                <div class="fact glass-card">
+                    <div class="fact-icon">🎓</div>
+                    <div>
+                        <small>Currently Studying</small>
                         <strong>Pharmacy</strong>
-                        <span>Academic Journey</span>
                     </div>
-
-                    <div class="stat-box">
-                        <strong>AU</strong>
-                        <span>Andhra University</span>
-                    </div>
-
-                    <div class="stat-box">
-                        <strong>Creative</strong>
-                        <span>Personal Interests</span>
-                    </div>
-
-                    <div class="stat-box">
-                        <strong>Growing</strong>
-                        <span>Every Day</span>
-                    </div>
-
                 </div>
 
-            </article>
+                <div class="fact glass-card">
+                    <div class="fact-icon">🏛️</div>
+                    <div>
+                        <small>University</small>
+                        <strong>Andhra University</strong>
+                    </div>
+                </div>
 
+                <div class="fact glass-card">
+                    <div class="fact-icon">✨</div>
+                    <div>
+                        <small>Personality</small>
+                        <strong>Curious & Creative</strong>
+                    </div>
+                </div>
+            </div>
         </div>
-
     </div>
-
 </section>
 
-<!-- EDUCATION -->
-
-<section class="section" id="education">
-
+<section id="education">
     <div class="container">
-
         <div class="section-heading reveal">
-
-            <div class="section-label">
-                EDUCATION
-            </div>
-
-            <h2 class="section-title">
-                My academic <span class="italic-word">journey.</span>
-            </h2>
-
-            <p class="section-description">
-                Learning, exploring, and building a foundation
-                for the future.
-            </p>
-
+            <small>My Academic Journey</small>
+            <h2><em>Education</em></h2>
+            <p>Building knowledge and moving forward, one step at a time.</p>
         </div>
 
-        <article class="education-card reveal">
-
-            <div class="education-icon">⌘</div>
-
-            <div class="education-content">
-
+        <div class="glass-card education-card reveal">
+            <div class="education-icon">🎓</div>
+            <div>
                 <h3>Andhra University</h3>
-
-                <h4>Pharmacy Student</h4>
-
                 <p>
-                    Pursuing my studies in Pharmacy and developing
-                    knowledge of pharmaceutical sciences, healthcare,
-                    and the science behind medicines.
+                    Pharmacy Student<br>
+                    Visakhapatnam, Andhra Pradesh, India
                 </p>
-
-                <div class="education-tags">
-
-                    <span class="tag">Pharmacy</span>
-                    <span class="tag">Science</span>
-                    <span class="tag">Healthcare</span>
-                    <span class="tag">Andhra University</span>
-
-                </div>
-
+                <span class="education-label">Higher Education</span>
             </div>
-
-        </article>
-
+        </div>
     </div>
-
 </section>
 
-<!-- INTERESTS -->
-
-<section class="section" id="interests">
-
+<section id="youtube">
     <div class="container">
-
         <div class="section-heading reveal">
-
-            <div class="section-label">
-                WHAT I LOVE
-            </div>
-
-            <h2 class="section-title">
-                Things that <span class="italic-word">inspire me.</span>
-            </h2>
-
-            <p class="section-description">
-                My interests are a reflection of the things
-                that make life enjoyable and meaningful.
-            </p>
-
+            <small>My Online Space</small>
+            <h2>On <em>YouTube</em></h2>
+            <p>Visit my channel and explore my videos.</p>
         </div>
 
-        <div class="interests-grid">
-
-            <article class="interest-card reveal">
-
-                <div class="interest-icon">⚗</div>
-
-                <h3>Science & Learning</h3>
-
-                <p>
-                    Exploring scientific ideas, understanding
-                    new concepts, and discovering how things work.
-                </p>
-
-            </article>
-
-            <article class="interest-card reveal reveal-delay-1">
-
-                <div class="interest-icon">▶</div>
-
-                <h3>Video Creation</h3>
-
-                <p>
-                    Enjoying digital content, creative videos,
-                    and expressing ideas through visual storytelling.
-                </p>
-
-            </article>
-
-            <article class="interest-card reveal reveal-delay-2">
-
-                <div class="interest-icon">♫</div>
-
-                <h3>Music</h3>
-
-                <p>
-                    Listening to music and enjoying the emotions,
-                    creativity, and inspiration it brings.
-                </p>
-
-            </article>
-
-            <article class="interest-card reveal">
-
-                <div class="interest-icon">✧</div>
-
-                <h3>Dance</h3>
-
-                <p>
-                    Enjoying movement, rhythm, and the freedom
-                    of expressing myself through dance.
-                </p>
-
-            </article>
-
-            <article class="interest-card reveal reveal-delay-1">
-
-                <div class="interest-icon">⌁</div>
-
-                <h3>Exploration</h3>
-
-                <p>
-                    Discovering new places, experiences,
-                    ideas, and perspectives.
-                </p>
-
-            </article>
-
-            <article class="interest-card reveal reveal-delay-2">
-
-                <div class="interest-icon">♡</div>
-
-                <h3>Creativity</h3>
-
-                <p>
-                    Finding inspiration in everyday life
-                    and enjoying different ways to create.
-                </p>
-
-            </article>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- YOUTUBE -->
-
-<section class="section" id="youtube">
-
-    <div class="container">
-
-        <div class="section-heading reveal">
-
-            <div class="section-label">
-                MY CREATIVE SIDE
-            </div>
-
-            <h2 class="section-title">
-                A little world of <span class="italic-word">videos.</span>
-            </h2>
-
-            <p class="section-description">
-                Discover my YouTube channel and explore
-                the creative side of my journey.
-            </p>
-
-        </div>
-
-        <article class="youtube-card reveal">
-
-            <div class="youtube-image-wrap">
-
-                <img
-                    src="Youtube.png"
-                    alt="Oishi Ghosh YouTube channel"
-                    class="youtube-image">
-
+        <div class="glass-card youtube-card reveal">
+            <div class="youtube-image">
+                <img src="Youtube.png" alt="Oishi Ghosh YouTube channel preview" loading="lazy">
             </div>
 
             <div class="youtube-content">
-
-                <div class="youtube-badge">
-
-                    <span>▶</span>
-
-                    YOUTUBE CHANNEL
-
-                </div>
-
-                <h3>Welcome to my creative space.</h3>
-
+                <h3>Oishi's YouTube</h3>
                 <p>
-                    A place to explore my videos, creative interests,
-                    and the moments I enjoy sharing.
-                    Visit my channel and discover more.
+                    A little corner of the internet where I share videos
+                    and express my interests. Feel free to visit my channel
+                    and explore.
                 </p>
 
-                <a
-                    href="https://youtube.com/@oishi_700"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn btn-primary">
-
-                    Visit YouTube
-
-                    <span>↗</span>
-
+                <a href="https://youtube.com/@oishi_700"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn primary">
+                    ▶ Visit My Channel
                 </a>
-
             </div>
-
-        </article>
-
+        </div>
     </div>
-
 </section>
 
-<!-- CREATIVE -->
-
-<section class="section" id="creative">
-
+<section id="interests">
     <div class="container">
-
-        <div class="creative-panel reveal">
-
-            <div class="section-label">
-                MY PERSONAL SPACE
-            </div>
-
-            <h3>
-                Learning today.
-                <span class="italic-word">Growing every day.</span>
-            </h3>
-
-            <p>
-                My journey is still unfolding.
-                From Pharmacy and science to creativity and personal
-                interests, I enjoy discovering new things and making
-                every experience a part of my growth.
-            </p>
-
-            <a href="#contact" class="btn btn-secondary">
-
-                Let's Connect
-
-                <span>→</span>
-
-            </a>
-
+        <div class="section-heading reveal">
+            <small>Things I Enjoy</small>
+            <h2>My <em>Interests</em></h2>
+            <p>Some of the things that inspire me and make my days more interesting.</p>
         </div>
 
-    </div>
-
-</section>
-
-<!-- CONTACT -->
-
-<section class="section" id="contact">
-
-    <div class="container">
-
-        <div class="contact-card reveal">
-
-            <div class="section-label">
-                CONTACT
+        <div class="interest-grid">
+            <div class="glass-card interest-card reveal">
+                <div class="interest-icon">🧪</div>
+                <h3>Pharmacy & Science</h3>
+                <p>Exploring the world of medicines, healthcare, and scientific knowledge.</p>
             </div>
 
-            <h2>
-                Let's <em>connect.</em>
-            </h2>
+            <div class="glass-card interest-card reveal">
+                <div class="interest-icon">🎨</div>
+                <h3>Creativity</h3>
+                <p>Enjoying creative ideas, visual inspiration, and self-expression.</p>
+            </div>
 
+            <div class="glass-card interest-card reveal">
+                <div class="interest-icon">📱</div>
+                <h3>Digital World</h3>
+                <p>Discovering online platforms, technology, and new digital experiences.</p>
+            </div>
+
+            <div class="glass-card interest-card reveal">
+                <div class="interest-icon">🎵</div>
+                <h3>Music</h3>
+                <p>Enjoying music and finding inspiration in melodies and sounds.</p>
+            </div>
+
+            <div class="glass-card interest-card reveal">
+                <div class="interest-icon">🌱</div>
+                <h3>Personal Growth</h3>
+                <p>Learning from experiences and becoming a better version of myself.</p>
+            </div>
+
+            <div class="glass-card interest-card reveal">
+                <div class="interest-icon">🌍</div>
+                <h3>Exploring</h3>
+                <p>Discovering new places, ideas, people, and perspectives.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="creative">
+    <div class="container">
+        <div class="section-heading reveal">
+            <small>Beyond Academics</small>
+            <h2>The <em>Creative Side</em></h2>
+        </div>
+
+        <div class="glass-card creative-card reveal">
+            <h3>Life is more than a syllabus.</h3>
             <p>
-                Whether it's a conversation, a creative collaboration,
-                or simply connecting with new people,
+                Alongside my academic journey, I enjoy exploring creative ideas,
+                expressing myself through digital platforms, and appreciating
+                the beauty of everyday experiences.
+                <br><br>
+                I believe curiosity and creativity make learning more meaningful.
+                Every new experience gives me something to discover.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+        <div class="glass-card contact-card reveal">
+            <h2>Let's <em>Connect.</em></h2>
+            <p>
+                Feel free to connect with me on social media.
                 I'd love to hear from you.
             </p>
 
             <div class="contact-links">
-
-                <a
-                    href="https://www.facebook.com/share/1Fm2Yp4Z8A/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn btn-primary">
-
-                    Facebook
-
-                    <span>↗</span>
-
+                <a href="https://www.facebook.com/share/1Fm2Yp4Z8A/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn primary">
+                    f&nbsp; Facebook
                 </a>
 
-                <a
-                    href="https://youtube.com/@oishi_700"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn btn-secondary">
-
-                    YouTube
-
-                    <span>↗</span>
-
+                <a href="https://youtube.com/@oishi_700"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn">
+                    ▶ YouTube
                 </a>
 
-                <a
-                    href="tel:+919123362134"
-                    class="btn btn-secondary">
-
-                    Call Me
-
-                    <span>↗</span>
-
+                <a href="tel:+919123362134" class="btn">
+                    ☎ Call Me
                 </a>
-
             </div>
-
         </div>
-
     </div>
-
 </section>
 
 </main>
 
-<!-- FOOTER -->
-
-<footer class="footer">
-
-    <div class="container footer-inner">
-
-        <p>
-            © <span id="currentYear"></span>
-            <span class="footer-name">Oishi Ghosh</span>.
-            All rights reserved.
-        </p>
-
-        <p>
-            Designed with creativity and care.
-        </p>
-
-    </div>
-
+<footer>
+    <p>Designed with <span>♥</span> for Oishi Ghosh</p>
+    <p style="margin-top:8px;">© <span id="year"></span> Oishi Ghosh. All rights reserved.</p>
 </footer>
 
-<!-- =======================================================
-     JAVASCRIPT
-======================================================= -->
-
 <script>
-
-"use strict";
-
-/* =========================================================
-   THEME
-   FIRST LOAD DEFAULT = DARK
-========================================================= */
+/* DARK THEME BY DEFAULT */
 
 const themeToggle = document.getElementById("themeToggle");
 
-function setTheme(theme) {
+const savedTheme = localStorage.getItem("oishi-theme");
 
-    document.documentElement.setAttribute("data-theme", theme);
-
-    if (theme === "light") {
-
-        themeToggle.textContent = "☾";
-
-        themeToggle.setAttribute(
-            "aria-label",
-            "Switch to dark mode"
-        );
-
-    } else {
-
-        themeToggle.textContent = "☼";
-
-        themeToggle.setAttribute(
-            "aria-label",
-            "Switch to light mode"
-        );
-
-    }
-
-    try {
-
-        localStorage.setItem("oishi-theme", theme);
-
-    } catch (error) {
-
-        // Theme still works when storage is unavailable.
-
-    }
-
+if (savedTheme === "light") {
+    document.body.classList.add("light");
+    themeToggle.textContent = "☾";
+} else {
+    document.body.classList.remove("light");
+    themeToggle.textContent = "☼";
 }
 
-/*
-   Dark mode is the default.
-   A manually saved preference can be restored.
-*/
+themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("light");
 
-let initialTheme = "dark";
+    const isLight = document.body.classList.contains("light");
 
-try {
+    themeToggle.textContent = isLight ? "☾" : "☼";
 
-    const savedTheme = localStorage.getItem("oishi-theme");
-
-    if (savedTheme === "light" || savedTheme === "dark") {
-        initialTheme = savedTheme;
-    }
-
-} catch (error) {
-
-    initialTheme = "dark";
-
-}
-
-setTheme(initialTheme);
-
-themeToggle.addEventListener("click", function () {
-
-    const currentTheme =
-        document.documentElement.getAttribute("data-theme");
-
-    setTheme(currentTheme === "dark" ? "light" : "dark");
-
+    localStorage.setItem("oishi-theme", isLight ? "light" : "dark");
 });
 
-/* =========================================================
-   MOBILE NAVIGATION
-========================================================= */
+/* MOBILE NAVIGATION */
 
 const menuToggle = document.getElementById("menuToggle");
-
 const navLinks = document.getElementById("navLinks");
 
-menuToggle.addEventListener("click", function () {
-
-    const isOpen = navLinks.classList.toggle("open");
-
-    menuToggle.textContent = isOpen ? "×" : "☰";
-
-    menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-    );
-
+menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+    menuToggle.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
 });
 
-navLinks.querySelectorAll("a").forEach(function (link) {
-
-    link.addEventListener("click", function () {
-
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
         navLinks.classList.remove("open");
-
         menuToggle.textContent = "☰";
-
     });
-
 });
 
-document.addEventListener("click", function (event) {
+/* TAP LIGHT EFFECT */
 
-    const clickedInsideMenu = navLinks.contains(event.target);
+const tapLight = document.getElementById("tapLight");
 
-    const clickedMenuButton = menuToggle.contains(event.target);
+document.addEventListener("pointerdown", event => {
+    tapLight.style.left = event.clientX + "px";
+    tapLight.style.top = event.clientY + "px";
 
-    if (!clickedInsideMenu && !clickedMenuButton) {
+    tapLight.classList.remove("show");
 
-        navLinks.classList.remove("open");
+    void tapLight.offsetWidth;
 
-        menuToggle.textContent = "☰";
-
-    }
-
+    tapLight.classList.add("show");
 });
 
-/* =========================================================
-   NAVBAR SCROLL EFFECT
-========================================================= */
+/* 3D PROFILE ROTATION */
 
-const navbar = document.getElementById("navbar");
+const profile = document.getElementById("profile3d");
 
-function updateNavbar() {
+let rotateY = -12;
+let rotateX = 0;
 
-    if (window.scrollY > 30) {
-
-        navbar.classList.add("scrolled");
-
-    } else {
-
-        navbar.classList.remove("scrolled");
-
-    }
-
-}
-
-window.addEventListener("scroll", updateNavbar, {
-    passive: true
-});
-
-updateNavbar();
-
-/* =========================================================
-   SCROLL PROGRESS
-========================================================= */
-
-const scrollProgress = document.getElementById("scrollProgress");
-
-function updateScrollProgress() {
-
-    const scrollTop = window.scrollY;
-
-    const scrollHeight =
-        document.documentElement.scrollHeight -
-        window.innerHeight;
-
-    const progress =
-        scrollHeight > 0
-        ? (scrollTop / scrollHeight) * 100
-        : 0;
-
-    scrollProgress.style.width = progress + "%";
-
-}
-
-window.addEventListener("scroll", updateScrollProgress, {
-    passive: true
-});
-
-updateScrollProgress();
-
-/* =========================================================
-   REVEAL ANIMATION
-========================================================= */
-
-const revealElements = document.querySelectorAll(".reveal");
-
-if ("IntersectionObserver" in window) {
-
-    const revealObserver = new IntersectionObserver(
-
-        function (entries, observer) {
-
-            entries.forEach(function (entry) {
-
-                if (entry.isIntersecting) {
-
-                    entry.target.classList.add("visible");
-
-                    observer.unobserve(entry.target);
-
-                }
-
-            });
-
-        },
-
-        {
-            threshold: 0.12,
-            rootMargin: "0px 0px -30px 0px"
-        }
-
-    );
-
-    revealElements.forEach(function (element) {
-
-        revealObserver.observe(element);
-
-    });
-
-} else {
-
-    revealElements.forEach(function (element) {
-
-        element.classList.add("visible");
-
-    });
-
-}
-
-/* =========================================================
-   360 DEGREE 3D PHOTO ROTATION
-   Mouse / Touch / Pointer Drag
-========================================================= */
-
-const photo3D = document.getElementById("photo3D");
-
-const photoCard = document.getElementById("photoCard");
-
-let rotationX = 0;
-let rotationY = 0;
-
+let dragging = false;
 let startX = 0;
 let startY = 0;
 
-let startRotationX = 0;
-let startRotationY = 0;
+let startRotateY = 0;
+let startRotateX = 0;
 
-let dragging = false;
+const horizontalSensitivity = 0.8;
 
-let lastPointerX = 0;
-let lastPointerY = 0;
+/* VERTICAL ROTATION REDUCED */
+const verticalSensitivity = 0.08;
 
-let velocityX = 0;
-let velocityY = 0;
+/* PREVENT PHOTO FROM FLIPPING */
+const verticalLimit = 5;
 
-let animationFrame = null;
-
-const dragSensitivity = 0.65;
-
-function applyPhotoRotation() {
-
-    photoCard.style.transform =
-        "rotateX(" + rotationX + "deg) " +
-        "rotateY(" + rotationY + "deg)";
-
+function updateProfileRotation() {
+    profile.style.transform =
+        `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
 }
 
-function stopInertia() {
+updateProfileRotation();
 
-    if (animationFrame !== null) {
-
-        cancelAnimationFrame(animationFrame);
-
-        animationFrame = null;
-
-    }
-
-}
-
-function inertiaRotation() {
-
-    if (dragging) {
-        animationFrame = null;
-        return;
-    }
-
-    rotationY += velocityX;
-    rotationX -= velocityY;
-
-    velocityX *= 0.94;
-    velocityY *= 0.94;
-
-    applyPhotoRotation();
-
-    if (
-        Math.abs(velocityX) > 0.05 ||
-        Math.abs(velocityY) > 0.05
-    ) {
-
-        animationFrame = requestAnimationFrame(inertiaRotation);
-
-    } else {
-
-        velocityX = 0;
-        velocityY = 0;
-
-        animationFrame = null;
-
-    }
-
-}
-
-function startDrag(event) {
-
+profile.addEventListener("pointerdown", event => {
     dragging = true;
-
-    stopInertia();
 
     startX = event.clientX;
     startY = event.clientY;
 
-    lastPointerX = event.clientX;
-    lastPointerY = event.clientY;
+    startRotateY = rotateY;
+    startRotateX = rotateX;
 
-    startRotationX = rotationX;
-    startRotationY = rotationY;
+    profile.style.transition = "none";
 
-    velocityX = 0;
-    velocityY = 0;
+    profile.setPointerCapture(event.pointerId);
+});
 
-    photo3D.classList.add("dragging");
-
-    if (photo3D.setPointerCapture) {
-
-        try {
-
-            photo3D.setPointerCapture(event.pointerId);
-
-        } catch (error) {
-
-            // Pointer capture is optional.
-
-        }
-
-    }
-
-}
-
-function moveDrag(event) {
-
-    if (!dragging) {
-        return;
-    }
+profile.addEventListener("pointermove", event => {
+    if (!dragging) return;
 
     const deltaX = event.clientX - startX;
     const deltaY = event.clientY - startY;
 
-    rotationY =
-        startRotationY + deltaX * dragSensitivity;
+    /* FULL 360 DEGREE LEFT-RIGHT ROTATION */
+    rotateY = startRotateY + deltaX * horizontalSensitivity;
 
-    rotationX =
-        startRotationX - deltaY * dragSensitivity;
+    /* VERY LIMITED UP-DOWN TILT */
+    rotateX = startRotateX - deltaY * verticalSensitivity;
 
-    velocityX =
-        (event.clientX - lastPointerX) * dragSensitivity;
+    /* MAXIMUM VERTICAL TILT: ONLY 5 DEGREES */
+    rotateX = Math.max(
+        -verticalLimit,
+        Math.min(verticalLimit, rotateX)
+    );
 
-    velocityY =
-        (event.clientY - lastPointerY) * dragSensitivity;
+    updateProfileRotation();
+});
 
-    lastPointerX = event.clientX;
-    lastPointerY = event.clientY;
-
-    applyPhotoRotation();
-
-}
-
-function endDrag() {
-
-    if (!dragging) {
-        return;
-    }
+function stopProfileDrag() {
+    if (!dragging) return;
 
     dragging = false;
 
-    photo3D.classList.remove("dragging");
-
-    stopInertia();
-
-    animationFrame = requestAnimationFrame(inertiaRotation);
-
+    profile.style.transition = "filter 0.25s";
 }
 
-photo3D.addEventListener("pointerdown", function (event) {
+profile.addEventListener("pointerup", stopProfileDrag);
+profile.addEventListener("pointercancel", stopProfileDrag);
+profile.addEventListener("lostpointercapture", stopProfileDrag);
 
-    if (event.pointerType === "mouse" && event.button !== 0) {
-        return;
-    }
+/* SCROLL REVEAL */
 
-    startDrag(event);
+const revealElements = document.querySelectorAll(".reveal");
 
-});
-
-photo3D.addEventListener("pointermove", moveDrag);
-
-photo3D.addEventListener("pointerup", endDrag);
-
-photo3D.addEventListener("pointercancel", endDrag);
-
-photo3D.addEventListener("lostpointercapture", endDrag);
-
-/* =========================================================
-   PHOTO ROTATION DOUBLE CLICK RESET
-========================================================= */
-
-photo3D.addEventListener("dblclick", function () {
-
-    stopInertia();
-
-    rotationX = 0;
-    rotationY = 0;
-
-    velocityX = 0;
-    velocityY = 0;
-
-    photoCard.style.transition =
-        "transform 500ms cubic-bezier(.2,.7,.2,1)";
-
-    applyPhotoRotation();
-
-    setTimeout(function () {
-
-        photoCard.style.transition = "";
-
-    }, 520);
-
-});
-
-/* =========================================================
-   TAP FLASH EFFECT
-========================================================= */
-
-let lastTapTime = 0;
-
-function createTapFlash(x, y) {
-
-    const now = Date.now();
-
-    if (now - lastTapTime < 45) {
-        return;
-    }
-
-    lastTapTime = now;
-
-    const flash = document.createElement("div");
-
-    flash.className = "tap-flash";
-
-    flash.style.left = x + "px";
-
-    flash.style.top = y + "px";
-
-    document.body.appendChild(flash);
-
-    flash.addEventListener("animationend", function () {
-
-        flash.remove();
-
+if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12
     });
 
+    revealElements.forEach(element => observer.observe(element));
+} else {
+    revealElements.forEach(element => element.classList.add("visible"));
 }
 
-document.addEventListener("pointerdown", function (event) {
+/* FOOTER YEAR */
 
-    if (event.pointerType === "mouse" && event.button !== 0) {
-        return;
-    }
-
-    createTapFlash(event.clientX, event.clientY);
-
-}, {
-    passive: true
-});
-
-/* =========================================================
-   CURRENT YEAR
-========================================================= */
-
-document.getElementById("currentYear").textContent =
-    new Date().getFullYear();
-
-/* =========================================================
-   PAUSE BACKGROUND WHEN PAGE IS HIDDEN
-========================================================= */
-
-const backgroundSystem =
-    document.querySelector(".background-system");
-
-document.addEventListener("visibilitychange", function () {
-
-    if (document.hidden) {
-
-        backgroundSystem.style.visibility = "hidden";
-
-    } else {
-
-        backgroundSystem.style.visibility = "visible";
-
-    }
-
-});
-
-/* =========================================================
-   IMAGE FALLBACK
-========================================================= */
-
-const profileImages =
-    document.querySelectorAll(".photo-face img");
-
-profileImages.forEach(function (image) {
-
-    image.addEventListener("error", function () {
-
-        image.style.display = "none";
-
-        image.parentElement.style.background =
-            "linear-gradient(135deg,#173d67,#0c1424)";
-
-    });
-
-});
-
-const youtubeImage =
-    document.querySelector(".youtube-image");
-
-youtubeImage.addEventListener("error", function () {
-
-    youtubeImage.style.display = "none";
-
-    youtubeImage.parentElement.style.background =
-        "linear-gradient(135deg,#173d67,#0c1424)";
-
-});
-
-/* =========================================================
-   END
-========================================================= */
-
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
