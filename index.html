@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1007,8 +1006,6 @@ img {
     z-index: 2;
 }
 
-/* Rotating graphic behind the photo */
-
 .photo-orbit {
     position: absolute;
 
@@ -1024,7 +1021,6 @@ img {
 
 .photo-orbit::before {
     content: "";
-
     position: absolute;
     inset: 35px;
 
@@ -1035,7 +1031,6 @@ img {
 
 .photo-orbit::after {
     content: "";
-
     position: absolute;
     inset: 90px;
 
@@ -1049,8 +1044,6 @@ img {
     to { transform: rotate(360deg); }
 }
 
-/* Photo card frame */
-
 .photo-3d-wrap {
     position: relative;
 
@@ -1062,7 +1055,6 @@ img {
 
     cursor: grab;
 
-    /* Allows both horizontal and vertical 3D dragging */
     touch-action: none;
 
     user-select: none;
@@ -1098,8 +1090,6 @@ img {
         0 40px 95px rgba(0,0,0,0.42),
         0 0 65px rgba(45,151,255,0.22);
 }
-
-/* Front and back surfaces */
 
 .photo-face {
     position: absolute;
@@ -1203,8 +1193,6 @@ img {
     backdrop-filter: blur(10px);
 }
 
-/* Photo frame lighting */
-
 .photo-frame-light {
     position: absolute;
     inset: -1px;
@@ -1224,7 +1212,10 @@ img {
     opacity: 0.8;
 }
 
-/* Floating labels */
+/* =========================================================
+   FLOATING LABELS
+   UPDATED: TRANSPARENT ASH GLASS EFFECT
+========================================================= */
 
 .floating-label {
     position: absolute;
@@ -1236,15 +1227,53 @@ img {
 
     padding: 13px 16px;
 
-    border-radius: 15px;
+    border-radius: 17px;
 
-    background: var(--surface-solid);
+    /*
+       Light ash background with transparency.
+       The photo and text behind the boxes remain visible.
+    */
 
-    border: 1px solid var(--border-blue);
+    background: rgba(155, 170, 188, 0.19);
 
-    box-shadow: var(--shadow);
+    /*
+       Subtle glass blur.
+       Kept low so the background text stays visible.
+    */
 
-    animation: floating-label 6s ease-in-out infinite;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+
+    /*
+       Soft silver-blue border.
+    */
+
+    border: 1px solid rgba(190, 215, 240, 0.40);
+
+    /*
+       Premium soft shadow and inner highlight.
+    */
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.20),
+        0 3px 12px rgba(85, 185, 255, 0.08),
+        inset 0 1px 0 rgba(235, 245, 255, 0.20);
+
+    transition:
+        background 260ms ease,
+        border-color 260ms ease,
+        box-shadow 260ms ease;
+}
+
+.floating-label:hover {
+    background: rgba(170, 185, 202, 0.25);
+
+    border-color: rgba(195, 225, 250, 0.55);
+
+    box-shadow:
+        0 15px 38px rgba(0, 0, 0, 0.23),
+        0 0 20px rgba(85, 185, 255, 0.12),
+        inset 0 1px 0 rgba(245, 250, 255, 0.25);
 }
 
 .floating-label.one {
@@ -1275,14 +1304,19 @@ img {
 
     color: var(--blue-light);
 
-    background: rgba(45,151,255,0.12);
+    background: rgba(100, 165, 215, 0.18);
 
-    border: 1px solid rgba(85,185,255,0.16);
+    border: 1px solid rgba(175, 215, 245, 0.32);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.12);
 }
 
 .floating-label strong {
     display: block;
     font-size: 12px;
+
+    color: var(--text);
 }
 
 .floating-label small {
@@ -1291,7 +1325,7 @@ img {
     margin-top: 4px;
 
     font-size: 10px;
-    color: var(--text-muted);
+    color: var(--text-secondary);
 }
 
 .photo-hint {
@@ -2038,8 +2072,6 @@ img {
         padding-bottom: 65px;
     }
 
-    /* Intro first, profile photo directly after */
-
     .hero-layout {
         display: flex;
 
@@ -2250,10 +2282,6 @@ img {
 
 <body>
 
-<!-- =======================================================
-     BACKGROUND
-======================================================= -->
-
 <div class="background-system" aria-hidden="true">
 
     <div class="background-glow glow-one"></div>
@@ -2291,10 +2319,6 @@ img {
 </div>
 
 <div class="scroll-progress" id="scrollProgress"></div>
-
-<!-- =======================================================
-     NAVIGATION
-======================================================= -->
 
 <header class="navbar" id="navbar">
 
@@ -2345,19 +2369,11 @@ img {
 
 </header>
 
-<!-- =======================================================
-     MAIN
-======================================================= -->
-
 <main>
-
-<!-- HERO INTRODUCTION -->
 
 <section class="hero" id="home">
 
     <div class="container hero-layout">
-
-        <!-- INTRODUCTION -->
 
         <div class="hero-content reveal">
 
@@ -2430,8 +2446,6 @@ img {
 
         </div>
 
-        <!-- 3D PROFILE PHOTO IMMEDIATELY BESIDE INTRO -->
-
         <div class="hero-visual reveal reveal-delay-2">
 
             <div class="photo-orbit"></div>
@@ -2439,8 +2453,6 @@ img {
             <div class="photo-3d-wrap" id="photo3D">
 
                 <div class="photo-3d-card" id="photoCard">
-
-                    <!-- FRONT -->
 
                     <div class="photo-face front">
 
@@ -2466,8 +2478,6 @@ img {
                         </div>
 
                     </div>
-
-                    <!-- BACK -->
 
                     <div class="photo-face back">
 
@@ -2537,8 +2547,6 @@ img {
     </div>
 
 </section>
-
-<!-- ABOUT -->
 
 <section class="section" id="about">
 
@@ -2627,8 +2635,6 @@ img {
 
 </section>
 
-<!-- EDUCATION -->
-
 <section class="section" id="education">
 
     <div class="container">
@@ -2682,8 +2688,6 @@ img {
     </div>
 
 </section>
-
-<!-- INTERESTS -->
 
 <section class="section" id="interests">
 
@@ -2792,8 +2796,6 @@ img {
 
 </section>
 
-<!-- YOUTUBE -->
-
 <section class="section" id="youtube">
 
     <div class="container">
@@ -2864,8 +2866,6 @@ img {
 
 </section>
 
-<!-- CREATIVE -->
-
 <section class="section" id="creative">
 
     <div class="container">
@@ -2901,8 +2901,6 @@ img {
     </div>
 
 </section>
-
-<!-- CONTACT -->
 
 <section class="section" id="contact">
 
@@ -2970,8 +2968,6 @@ img {
 
 </main>
 
-<!-- FOOTER -->
-
 <footer class="footer">
 
     <div class="container footer-inner">
@@ -2989,10 +2985,6 @@ img {
     </div>
 
 </footer>
-
-<!-- =======================================================
-     JAVASCRIPT
-======================================================= -->
 
 <script>
 
@@ -3035,16 +3027,9 @@ function setTheme(theme) {
 
     } catch (error) {
 
-        // Theme still works when storage is unavailable.
-
     }
 
 }
-
-/*
-   Dark mode is the default.
-   A manually saved preference can be restored.
-*/
 
 let initialTheme = "dark";
 
@@ -3228,9 +3213,6 @@ if ("IntersectionObserver" in window) {
 
 /* =========================================================
    3D PHOTO ROTATION
-   FULL HORIZONTAL ROTATION
-   LIMITED VERTICAL TILT
-   SMOOTH AND STABLE DRAG
 ========================================================= */
 
 const photo3D = document.getElementById("photo3D");
@@ -3256,23 +3238,15 @@ let velocityY = 0;
 
 let animationFrame = null;
 
-/* Rotation settings */
-
 const dragSensitivity = 0.38;
 
-/* Vertical rotation is limited to 15 degrees */
-
 const maxVerticalTilt = 15;
-
-/* Smooth inertia settings */
 
 const inertiaDamping = 0.90;
 
 const maxInertiaSpeed = 3.5;
 
 const minInertiaSpeed = 0.05;
-
-/* Keep vertical tilt within safe limits */
 
 function clampVerticalRotation(value) {
 
@@ -3283,8 +3257,6 @@ function clampVerticalRotation(value) {
 
 }
 
-/* Limit sudden movement */
-
 function clampVelocity(value) {
 
     return Math.max(
@@ -3293,8 +3265,6 @@ function clampVelocity(value) {
     );
 
 }
-
-/* Apply 3D rotation */
 
 function applyPhotoRotation() {
 
@@ -3305,8 +3275,6 @@ function applyPhotoRotation() {
         "rotateY(" + rotationY + "deg)";
 
 }
-
-/* Stop previous animation */
 
 function stopInertia() {
 
@@ -3320,8 +3288,6 @@ function stopInertia() {
 
 }
 
-/* Smooth inertia after dragging */
-
 function inertiaRotation() {
 
     if (dragging) {
@@ -3332,18 +3298,11 @@ function inertiaRotation() {
 
     }
 
-    const previousRotationX = rotationX;
-
     rotationY += velocityX;
 
     rotationX = clampVerticalRotation(
         rotationX - velocityY
     );
-
-    /*
-       Stop vertical inertia when the tilt limit
-       has been reached.
-    */
 
     if (
         rotationX === maxVerticalTilt ||
@@ -3386,8 +3345,6 @@ function inertiaRotation() {
 
 }
 
-/* Start dragging */
-
 function startDrag(event) {
 
     if (event.pointerType === "mouse" && event.button !== 0) {
@@ -3424,15 +3381,11 @@ function startDrag(event) {
 
         } catch (error) {
 
-            // Pointer capture is optional.
-
         }
 
     }
 
 }
-
-/* Move the photo */
 
 function moveDrag(event) {
 
@@ -3444,26 +3397,12 @@ function moveDrag(event) {
 
     const deltaY = event.clientY - startY;
 
-    /*
-       Horizontal rotation remains unlimited.
-       This allows complete 360-degree rotation.
-    */
-
     rotationY =
         startRotationY + deltaX * dragSensitivity;
-
-    /*
-       Vertical rotation is restricted.
-       The photo cannot turn upside down.
-    */
 
     rotationX = clampVerticalRotation(
         startRotationX - deltaY * dragSensitivity
     );
-
-    /*
-       Calculate smooth inertia velocity.
-    */
 
     velocityX = clampVelocity(
         (event.clientX - lastPointerX) * dragSensitivity
@@ -3472,11 +3411,6 @@ function moveDrag(event) {
     velocityY = clampVelocity(
         (event.clientY - lastPointerY) * dragSensitivity
     );
-
-    /*
-       Prevent inertia from pushing beyond
-       the vertical tilt limit.
-    */
 
     if (
         rotationX >= maxVerticalTilt && velocityY < 0
@@ -3502,8 +3436,6 @@ function moveDrag(event) {
 
 }
 
-/* Finish dragging */
-
 function endDrag() {
 
     if (!dragging) {
@@ -3519,8 +3451,6 @@ function endDrag() {
     animationFrame = requestAnimationFrame(inertiaRotation);
 
 }
-
-/* Pointer events */
 
 photo3D.addEventListener("pointerdown", startDrag);
 
@@ -3668,10 +3598,6 @@ youtubeImage.addEventListener("error", function () {
         "linear-gradient(135deg,#173d67,#0c1424)";
 
 });
-
-/* =========================================================
-   END
-========================================================= */
 
 </script>
 
